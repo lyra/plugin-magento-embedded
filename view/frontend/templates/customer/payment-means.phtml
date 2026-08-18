@@ -1,0 +1,31 @@
+<?php
+/**
+ * Copyright © Lyra Network.
+ * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ *
+ * @author    Lyra Network (https://www.lyra.com/)
+ * @copyright Lyra Network
+ * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
+ */
+
+$accountToken = $block->getAccountToken();
+
+if ($accountToken):
+?>
+    <div id="lyra_embedded_wallet_form" class="lyra-embedded-form-block">
+        <div class="kr-smart-form" kr-grid kr-form-token="<?= $accountToken ?>"></div>
+    </div>
+
+    <script>
+        require(['krypton', 'jquery'], function(KR, $) {
+            $(document).ready(function() {
+                <?php if ( empty($block->getPaymentTokens()) ): ?>
+                    $('.message.info.empty').remove();
+                <?php endif; ?>
+
+                const formConfig = '<?= json_encode($block->getFormConfig()) ?>';
+                KR.setFormConfig(JSON.parse(formConfig));
+            });
+        })
+    </script>
+<?php endif ?>
