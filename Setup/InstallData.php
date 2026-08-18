@@ -1,13 +1,13 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\LyraEmbedded\Setup;
+namespace Lyranetwork\GlobalpayEmbedded\Setup;
 
 use Magento\Framework\Setup\InstallDataInterface;
 use Magento\Framework\Setup\ModuleContextInterface;
@@ -40,7 +40,7 @@ class InstallData implements InstallDataInterface
 
         $select = $connection->select()
             ->from($setup->getTable('sales_order_status'), 'COUNT(*)')
-            ->where('status = ?', 'lyra_embedded_to_validate');
+            ->where('status = ?', 'globalpay_embedded_to_validate');
         $result = $connection->fetchOne($select);
         if ($result) {
             $count = (int) $result;
@@ -52,7 +52,7 @@ class InstallData implements InstallDataInterface
             $connection->insert(
                 $setup->getTable('sales_order_status'),
                 [
-                    'status' => 'lyra_embedded_to_validate',
+                    'status' => 'globalpay_embedded_to_validate',
                     'label' => 'To validate payment'
                 ]
             );
@@ -60,7 +60,7 @@ class InstallData implements InstallDataInterface
             $connection->insert(
                 $setup->getTable('sales_order_status_state'),
                 [
-                    'status' => 'lyra_embedded_to_validate',
+                    'status' => 'globalpay_embedded_to_validate',
                     'state' => 'payment_review',
                     'is_default' => 0
                 ]
@@ -70,7 +70,7 @@ class InstallData implements InstallDataInterface
         /**
          * Empty log file.
          */
-        $logFileName = BP . '/var/log/lyra_embedded.log';
+        $logFileName = BP . '/var/log/globalpay_embedded.log';
         if (file_exists($logFileName)) {
             $f = fopen($logFileName, 'w'); // Just for emptying module log file.
             fclose($f);

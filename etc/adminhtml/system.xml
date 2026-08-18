@@ -2,8 +2,8 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
     <system>
         <section id="payment">
-            <group id="lyra_embedded" translate="label" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
-                <label><![CDATA[Lyra Embedded]]></label>
+            <group id="globalpay_embedded" translate="label" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label><![CDATA[Globalpay Embedded]]></label>
 
                 <field id="active" translate="label comment" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label><![CDATA[Activation]]></label>
@@ -13,23 +13,23 @@
 
                 <field id="widget" translate="label" type="button" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label><![CDATA[Payment form and payment methods]]></label>
-                    <frontend_model>Lyranetwork\LyraEmbedded\Block\Adminhtml\System\Config\Field\Widget</frontend_model>
+                    <frontend_model>Lyranetwork\GlobalpayEmbedded\Block\Adminhtml\System\Config\Field\Widget</frontend_model>
                 </field>
 
                 <field id="models" translate="" type="hidden" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <config_path>payment/lyra_embedded/models</config_path>
-                    <frontend_model>Lyranetwork\LyraEmbedded\Block\Adminhtml\System\Config\Field\Hidden</frontend_model>
+                    <config_path>payment/globalpay_embedded/models</config_path>
+                    <frontend_model>Lyranetwork\GlobalpayEmbedded\Block\Adminhtml\System\Config\Field\Hidden</frontend_model>
                 </field>
 
                 <field id="notify_url" translate="label" type="label" sortOrder="4" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label><![CDATA[Server parameters]]></label>
-                    <comment><![CDATA[URL to copy into your Lyra Expert Back Office > Settings > Notification rules.<br />In multistore mode, notification URL is the same for all the stores.]]></comment>
-                    <frontend_model>Lyranetwork\LyraEmbedded\Block\Adminhtml\System\Config\Field\NotifyUrl</frontend_model>
+                    <comment><![CDATA[URL to copy into your GlobalPay Back Office > Settings > Notification rules.<br />In multistore mode, notification URL is the same for all the stores.]]></comment>
+                    <frontend_model>Lyranetwork\GlobalpayEmbedded\Block\Adminhtml\System\Config\Field\NotifyUrl</frontend_model>
                 </field>
 
                 <field id="plugin_metadata" translate="label" type="label" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Plugin Credits</label>
-                    <frontend_model>Lyranetwork\LyraEmbedded\Block\Adminhtml\System\Config\Field\PluginMetadata</frontend_model>
+                    <frontend_model>Lyranetwork\GlobalpayEmbedded\Block\Adminhtml\System\Config\Field\PluginMetadata</frontend_model>
                 </field>
             </group>
         </section>

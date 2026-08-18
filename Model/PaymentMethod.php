@@ -1,24 +1,24 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
 
-namespace Lyranetwork\LyraEmbedded\Model;
+namespace Lyranetwork\GlobalpayEmbedded\Model;
 
-use Lyranetwork\LyraEmbedded\Helper\Data as DataHelper;
-use Lyranetwork\LyraEmbedded\Helper\Payment as PaymentHelper;
-use Lyranetwork\LyraEmbedded\Model\Api\Rest\Api as LyraRestApi;
-use Lyranetwork\LyraEmbedded\Model\Api\Form\Api as LyraApi;
-use Lyranetwork\LyraEmbedded\Model\Api\Refund\Api as LyraRefund;
-use Lyranetwork\LyraEmbedded\Model\Api\Refund\orderInfo as LyraOrderInfo;
+use Lyranetwork\GlobalpayEmbedded\Helper\Data as DataHelper;
+use Lyranetwork\GlobalpayEmbedded\Helper\Payment as PaymentHelper;
+use Lyranetwork\GlobalpayEmbedded\Model\Api\Rest\Api as GlobalpayRestApi;
+use Lyranetwork\GlobalpayEmbedded\Model\Api\Form\Api as GlobalpayApi;
+use Lyranetwork\GlobalpayEmbedded\Model\Api\Refund\Api as GlobalpayRefund;
+use Lyranetwork\GlobalpayEmbedded\Model\Api\Refund\orderInfo as GlobalpayOrderInfo;
 
 /**
- * Lyra Collect embedded payment method.
+ * GlobalPay embedded payment method.
  *
  * Declares capabilities used by Magento checkout and payments workflow.
  */
@@ -73,7 +73,7 @@ class PaymentMethod extends \Magento\Payment\Model\Method\AbstractMethod
     /**
      * Module data helper for configuration, logging and utilities.
      *
-     * @var \Lyranetwork\LyraEmbedded\Helper\Data
+     * @var \Lyranetwork\GlobalpayEmbedded\Helper\Data
      */
     protected $dataHelper;
 
@@ -85,12 +85,12 @@ class PaymentMethod extends \Magento\Payment\Model\Method\AbstractMethod
     /**
      * Checkout helper for building cart-related payloads.
      *
-     * @var \Lyranetwork\LyraEmbedded\Helper\Checkout
+     * @var \Lyranetwork\GlobalpayEmbedded\Helper\Checkout
      */
     protected $checkoutHelper;
 
     /**
-     * @var \Lyranetwork\LyraEmbedded\Helper\Refund
+     * @var \Lyranetwork\GlobalpayEmbedded\Helper\Refund
      */
     protected $refundHelper;
 
@@ -114,9 +114,9 @@ class PaymentMethod extends \Magento\Payment\Model\Method\AbstractMethod
      * @param \Magento\Payment\Helper\Data $paymentData
      * @param \Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig
      * @param \Magento\Payment\Model\Method\Logger $logger
-     * @param \Lyranetwork\LyraEmbedded\Helper\Data $dataHelper
-     * @param \Lyranetwork\LyraEmbedded\Helper\Checkout $checkoutHelper
-     * @param \Lyranetwork\LyraEmbedded\Helper\Refund $refundHelper
+     * @param \Lyranetwork\GlobalpayEmbedded\Helper\Data $dataHelper
+     * @param \Lyranetwork\GlobalpayEmbedded\Helper\Checkout $checkoutHelper
+     * @param \Lyranetwork\GlobalpayEmbedded\Helper\Refund $refundHelper
      * @param \Magento\Framework\Message\ManagerInterface $messageManager
      * @param \Magento\Backend\Model\Auth\Session authSession
      * @param \Magento\Framework\Locale\ResolverInterface $localeResolver
@@ -133,9 +133,9 @@ class PaymentMethod extends \Magento\Payment\Model\Method\AbstractMethod
         \Magento\Payment\Helper\Data $paymentData,
         \Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig,
         \Magento\Payment\Model\Method\Logger $logger,
-        \Lyranetwork\LyraEmbedded\Helper\Data $dataHelper,
-        \Lyranetwork\LyraEmbedded\Helper\Checkout $checkoutHelper,
-        \Lyranetwork\LyraEmbedded\Helper\Refund $refundHelper,
+        \Lyranetwork\GlobalpayEmbedded\Helper\Data $dataHelper,
+        \Lyranetwork\GlobalpayEmbedded\Helper\Checkout $checkoutHelper,
+        \Lyranetwork\GlobalpayEmbedded\Helper\Refund $refundHelper,
         \Magento\Framework\Message\ManagerInterface $messageManager,
         \Magento\Backend\Model\Auth\Session $authSession,
         \Magento\Framework\Locale\ResolverInterface $localeResolver,
@@ -222,7 +222,7 @@ class PaymentMethod extends \Magento\Payment\Model\Method\AbstractMethod
         $stateObject->setIsNotified(false);
 
         $this->dataHelper->log("Order #{$order->getIncrementId()} has been placed.");
-        $this->dataHelper->getCheckout()->setData(\Lyranetwork\LyraEmbedded\Helper\Data::LAST_REAL_ID, $order->getIncrementId());
+        $this->dataHelper->getCheckout()->setData(\Lyranetwork\GlobalpayEmbedded\Helper\Data::LAST_REAL_ID, $order->getIncrementId());
         $this->dataHelper->log('Saving last real order ID in session: ' . $order->getIncrementId());
 
         return $this;
@@ -331,7 +331,7 @@ class PaymentMethod extends \Magento\Payment\Model\Method\AbstractMethod
      *
      * @param \Magento\Payment\Model\InfoInterface $payment
      * @param float $amount
-     * @return Lyranetwork\LyraEmbedded\Model\PaymentMethod
+     * @return Lyranetwork\GlobalpayEmbedded\Model\PaymentMethod
      */
     public function refund(\Magento\Payment\Model\InfoInterface $payment, $amount)
     {
@@ -353,15 +353,15 @@ class PaymentMethod extends \Magento\Payment\Model\Method\AbstractMethod
 
             $currencyCode = $order->getOrderCurrencyCode();
 
-            $lyraOrderInfo = new LyraOrderInfo();
-            $lyraOrderInfo->setOrderRemoteId($order->getIncrementId());
-            $lyraOrderInfo->setOrderId($order->getIncrementId());
-            $lyraOrderInfo->setOrderReference($order->getIncrementId());
-            $lyraOrderInfo->setOrderCurrencyIsoCode($currencyCode);
-            $lyraOrderInfo->setOrderCurrencySign($currencyCode);
-            $lyraOrderInfo->setOrderUserInfo($commentText);
+            $globalpayOrderInfo = new GlobalpayOrderInfo();
+            $globalpayOrderInfo->setOrderRemoteId($order->getIncrementId());
+            $globalpayOrderInfo->setOrderId($order->getIncrementId());
+            $globalpayOrderInfo->setOrderReference($order->getIncrementId());
+            $globalpayOrderInfo->setOrderCurrencyIsoCode($currencyCode);
+            $globalpayOrderInfo->setOrderCurrencySign($currencyCode);
+            $globalpayOrderInfo->setOrderUserInfo($commentText);
 
-            $refundApi = new LyraRefund(
+            $refundApi = new GlobalpayRefund(
                 $this->refundHelper->setPayment($payment),
                 $this->dataHelper->getPrivateKey($storeId),
                 DataHelper::getDefault("REST_URL"),
@@ -371,7 +371,7 @@ class PaymentMethod extends \Magento\Payment\Model\Method\AbstractMethod
 
             // Do online refund.
             $order->setPayment($payment);
-            $refundApi->refund($lyraOrderInfo, $amount);
+            $refundApi->refund($globalpayOrderInfo, $amount);
         } catch (\Exception $e) {
             throw new \Exception($e->getMessage());
         }
@@ -383,7 +383,7 @@ class PaymentMethod extends \Magento\Payment\Model\Method\AbstractMethod
     }
 
     /**
-     * Call the Lyra REST API to create a form token and persist it to the quote when provided.
+     * Call the Globalpay REST API to create a form token and persist it to the quote when provided.
      *
      * @param string|false             $params      JSON-encoded REST API payload
      * @param int|string               $objectId    Identifier used in log messages (quote ID or order increment ID)
@@ -396,7 +396,7 @@ class PaymentMethod extends \Magento\Payment\Model\Method\AbstractMethod
     {
         try {
             // Perform our request.
-            $client = new LyraRestApi(
+            $client = new GlobalpayRestApi(
                 DataHelper::getDefault("REST_URL"),
                 $this->dataHelper->getShopId(),
                 $this->dataHelper->getPrivateKey()
@@ -453,7 +453,7 @@ class PaymentMethod extends \Magento\Payment\Model\Method\AbstractMethod
     private function getTokenDataForQuote($quote)
     {
         $amount = $quote->getGrandTotal();
-        $currency = LyraApi::findCurrencyByAlphaCode($quote->getQuoteCurrencyCode());
+        $currency = GlobalpayApi::findCurrencyByAlphaCode($quote->getQuoteCurrencyCode());
         if (! $currency) {
             $this->dataHelper->log('Cannot create a form token. Unsupported currency passed.');
 
@@ -519,9 +519,9 @@ class PaymentMethod extends \Magento\Payment\Model\Method\AbstractMethod
     private function getTokenDataForOrder($order)
     {
         $amount = $order->getGrandTotal();
-        $currency = LyraApi::findCurrencyByAlphaCode($order->getOrderCurrencyCode());
+        $currency = GlobalpayApi::findCurrencyByAlphaCode($order->getOrderCurrencyCode());
         if (! $currency) {
-            $currency = LyraApi::findCurrencyByAlphaCode($order->getBaseCurrencyCode());
+            $currency = GlobalpayApi::findCurrencyByAlphaCode($order->getBaseCurrencyCode());
             $amount = $order->getBaseGrandTotal();
         }
 

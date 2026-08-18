@@ -2,7 +2,7 @@
 <!--
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -12,8 +12,8 @@
 
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
     <router id="standard">
-        <route id="lyra_embedded" frontName="lyra_embedded">
-            <module name="Lyranetwork_LyraEmbedded" />
+        <route id="globalpay_embedded" frontName="globalpay_embedded">
+            <module name="Lyranetwork_GlobalpayEmbedded" />
         </route>
     </router>
 </config>

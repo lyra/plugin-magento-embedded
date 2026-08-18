@@ -1,17 +1,17 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
 
-namespace Lyranetwork\LyraEmbedded\Block\Payment;
+namespace Lyranetwork\GlobalpayEmbedded\Block\Payment;
 
-use Lyranetwork\LyraEmbedded\Helper\Data;
-use Lyranetwork\LyraEmbedded\Model\Api\Form\Api as LyraApi;
+use Lyranetwork\GlobalpayEmbedded\Helper\Data;
+use Lyranetwork\GlobalpayEmbedded\Model\Api\Form\Api as GlobalpayApi;
 
 /**
  * Block that exposes configuration for the embedded payment form to the head template.
@@ -39,7 +39,7 @@ class Head extends \Magento\Framework\View\Element\Template
     }
 
     /**
-     * Returns the base URL for static Lyra resources.
+     * Returns the base URL for static Globalpay resources.
      *
      * @return string
      */

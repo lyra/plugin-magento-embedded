@@ -1,16 +1,16 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
 
-namespace Lyranetwork\LyraEmbedded\Helper;
+namespace Lyranetwork\GlobalpayEmbedded\Helper;
 
-use Lyranetwork\LyraEmbedded\Model\Api\Form\Api as LyraApi;
+use Lyranetwork\GlobalpayEmbedded\Model\Api\Form\Api as GlobalpayApi;
 
 class Rest extends \Magento\Framework\App\Helper\AbstractHelper
 {
@@ -20,15 +20,15 @@ class Rest extends \Magento\Framework\App\Helper\AbstractHelper
     ];
 
     /**
-     * @var Lyranetwork\LyraEmbedded\Helper\Data
+     * @var Lyranetwork\GlobalpayEmbedded\Helper\Data
      */
     private $dataHelper;
 
     /**
-     * @param \Lyranetwork\LyraEmbedded\Helper\Data $dataHelper
+     * @param \Lyranetwork\GlobalpayEmbedded\Helper\Data $dataHelper
      */
     public function __construct(
-        \Lyranetwork\LyraEmbedded\Helper\Data $dataHelper
+        \Lyranetwork\GlobalpayEmbedded\Helper\Data $dataHelper
     ) {
         $this->dataHelper = $dataHelper;
     }
@@ -48,7 +48,7 @@ class Rest extends \Magento\Framework\App\Helper\AbstractHelper
     }
 
     /**
-     * Check that the payment response data contains all required Lyra hash fields.
+     * Check that the payment response data contains all required Globalpay hash fields.
      *
      * @param array<string, mixed> $data Raw POST data from the payment gateway
      *
@@ -151,14 +151,14 @@ class Rest extends \Magento\Framework\App\Helper\AbstractHelper
         if (isset($paymentResult['cardBrand']) && $paymentResult['cardBrand'] === 'MULTI') {
             $sequences = json_decode($paymentResult['paymentSequence'], true);
             foreach ($sequences['transactions'] as $transaction) {
-                if (! LyraApi::isCancelledPayment($transaction['status'])) {
+                if (! GlobalpayApi::isCancelledPayment($transaction['status'])) {
                     return false;
                 }
             }
 
             return true;
         } else {
-            return in_array($paymentResult['status'], LyraApi::getCancelledStatuses(), true);
+            return in_array($paymentResult['status'], GlobalpayApi::getCancelledStatuses(), true);
         }
     }
 

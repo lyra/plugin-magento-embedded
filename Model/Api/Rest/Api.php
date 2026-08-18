@@ -8,7 +8,7 @@
  * @license   See COPYING.md for license details.
  */
 
-namespace Lyranetwork\LyraEmbedded\Model\Api\Rest;
+namespace Lyranetwork\GlobalpayEmbedded\Model\Api\Rest;
 
 /**
  * Cient class for REST web services API.

@@ -1,20 +1,20 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
 
-namespace Lyranetwork\LyraEmbedded\Controller\Payment;
+namespace Lyranetwork\GlobalpayEmbedded\Controller\Payment;
 
-use Lyranetwork\LyraEmbedded\Helper\Rest as RestHelper;
-use Lyranetwork\LyraEmbedded\Helper\Data as DataHelper;
-use Lyranetwork\LyraEmbedded\Model\Api\Form\Api as LyraApi;
-use Lyranetwork\LyraEmbedded\Controller\Processor\NotifyProcessor;
-use Lyranetwork\LyraEmbedded\Model\ResponseException;
+use Lyranetwork\GlobalpayEmbedded\Helper\Rest as RestHelper;
+use Lyranetwork\GlobalpayEmbedded\Helper\Data as DataHelper;
+use Lyranetwork\GlobalpayEmbedded\Model\Api\Form\Api as GlobalpayApi;
+use Lyranetwork\GlobalpayEmbedded\Controller\Processor\NotifyProcessor;
+use Lyranetwork\GlobalpayEmbedded\Model\ResponseException;
 
 use Magento\Framework\App\Action\Action;
 
@@ -112,7 +112,7 @@ class Notify extends Action
 
             $case = $this->notifyProcessor->execute($order, $answer);
 
-            return $this->renderResponse(LyraApi::getOutputForGateway($case));
+            return $this->renderResponse(GlobalpayApi::getOutputForGateway($case));
         } catch (ResponseException $e) {
             return $this->renderResponse($e->getMessage());
         }
@@ -189,11 +189,11 @@ class Notify extends Action
         if (! $this->restHelper->checkResponseHash($params, $this->dataHelper->getPrivateKey($storeId))) {
             // Authentication failed.
             $this->dataHelper->log(
-                "{$this->dataHelper->getIpAddress()} tries to access lyra_embedded/payment/notify page without valid signature with parameters: " . json_encode($params),
+                "{$this->dataHelper->getIpAddress()} tries to access globalpay_embedded/payment/notify page without valid signature with parameters: " . json_encode($params),
                 \Psr\Log\LogLevel::ERROR
             );
 
-            throw new ResponseException(LyraApi::getOutputForGateway('auth_fail'));
+            throw new ResponseException(GlobalpayApi::getOutputForGateway('auth_fail'));
         }
 
         return [
@@ -213,7 +213,7 @@ class Notify extends Action
         $result = $this->resultJsonFactory->create();
         if ($message === "order_not_found") {
             $result->setStatusHeader(500, '1.1', 'Internal server error');
-            $message = LyraApi::getOutputForGateway($message);
+            $message = GlobalpayApi::getOutputForGateway($message);
         } else {
             $result->setStatusHeader(200);
         }

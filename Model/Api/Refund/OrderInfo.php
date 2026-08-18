@@ -7,7 +7,7 @@
  * @license   See COPYING.md for license details.
  */
 
-namespace Lyranetwork\LyraEmbedded\Model\Api\Refund;
+namespace Lyranetwork\GlobalpayEmbedded\Model\Api\Refund;
 
 class OrderInfo {
     // $orderRemoteId is the order ID in the payment platform (in some CMS corresponds to cart ID).

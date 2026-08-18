@@ -1,34 +1,34 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\LyraEmbedded\Controller\Processor;
+namespace Lyranetwork\GlobalpayEmbedded\Controller\Processor;
 
-use Lyranetwork\LyraEmbedded\Helper\Data as DataHelper;
-use Lyranetwork\LyraEmbedded\Helper\Rest as RestHelper;
-use Lyranetwork\LyraEmbedded\Helper\Payment as PaymentHelper;
-use Lyranetwork\LyraEmbedded\Model\Api\Form\Api as LyraApi;
-use Lyranetwork\LyraEmbedded\Model\ResponseException;
+use Lyranetwork\GlobalpayEmbedded\Helper\Data as DataHelper;
+use Lyranetwork\GlobalpayEmbedded\Helper\Rest as RestHelper;
+use Lyranetwork\GlobalpayEmbedded\Helper\Payment as PaymentHelper;
+use Lyranetwork\GlobalpayEmbedded\Model\Api\Form\Api as GlobalpayApi;
+use Lyranetwork\GlobalpayEmbedded\Model\ResponseException;
 
 class ResponseProcessor
 {
     /**
-     * @var \Lyranetwork\LyraEmbedded\Helper\Data
+     * @var \Lyranetwork\GlobalpayEmbedded\Helper\Data
      */
     protected $dataHelper;
 
     /**
-     * @var \Lyranetwork\LyraEmbedded\Helper\Payment
+     * @var \Lyranetwork\GlobalpayEmbedded\Helper\Payment
      */
     protected $paymentHelper;
 
     /**
-     * @var \Lyranetwork\LyraEmbedded\Helper\Rest
+     * @var \Lyranetwork\GlobalpayEmbedded\Helper\Rest
      */
     protected $restHelper;
 
@@ -70,7 +70,7 @@ class ResponseProcessor
             // Order waiting for payment.
             $this->dataHelper->log("Order #{$order->getIncrementId()} is waiting for payment.");
 
-            if (LyraApi::isAcceptedPayment($transStatus)) {
+            if (GlobalpayApi::isAcceptedPayment($transStatus)) {
                 $this->dataHelper->log("Payment for order #{$order->getIncrementId()} has been confirmed by client return !" .
                      " This means the notification URL did not work.", \Psr\Log\LogLevel::WARNING);
 
@@ -104,10 +104,10 @@ class ResponseProcessor
                 'processing',
                 'complete', // Virtual orders.
                 'payment_review', // Pending payments.
-                'lyra_embedded_to_validate' // Payment will be OK after manual validation.
+                'globalpay_embedded_to_validate' // Payment will be OK after manual validation.
             ];
 
-            if ($order->isCanceled() && LyraApi::isAcceptedPayment($transStatus)) {
+            if ($order->isCanceled() && GlobalpayApi::isAcceptedPayment($transStatus)) {
                 $this->dataHelper->log("Payment for order #{$order->getIncrementId()} has been confirmed by client return !" .
                 " This means the notification URL did not work.", \Psr\Log\LogLevel::WARNING);
 
@@ -118,14 +118,14 @@ class ResponseProcessor
                     'case' => PaymentHelper::SUCCESS,
                     'warn' => true // Notification URL warn in TEST mode.
                 ];
-            } elseif (LyraApi::isAcceptedPayment($transStatus) && in_array($order->getStatus(), $successStatuses)) {
+            } elseif (GlobalpayApi::isAcceptedPayment($transStatus) && in_array($order->getStatus(), $successStatuses)) {
                 $this->dataHelper->log("Order #{$order->getIncrementId()} is confirmed.");
 
                 return [
                     'case' => PaymentHelper::SUCCESS,
                     'warn' => false
                 ];
-            } elseif ($order->isCanceled() && ! LyraApi::isAcceptedPayment($transStatus)) {
+            } elseif ($order->isCanceled() && ! GlobalpayApi::isAcceptedPayment($transStatus)) {
                 $this->dataHelper->log("Order #{$order->getIncrementId()} cancellation is confirmed.");
 
                 $case = RestHelper::isCancelledPayment($paymentResult) ? PaymentHelper::CANCEL : PaymentHelper::FAILURE;

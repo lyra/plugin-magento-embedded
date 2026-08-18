@@ -1,17 +1,17 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
 
-namespace Lyranetwork\LyraEmbedded\Controller\Adminhtml\Widget;
+namespace Lyranetwork\GlobalpayEmbedded\Controller\Adminhtml\Widget;
 
-use Lyranetwork\LyraEmbedded\Helper\Data as DataHelper;
-use Lyranetwork\LyraEmbedded\Model\Api\Rest\Api as LyraRest;
+use Lyranetwork\GlobalpayEmbedded\Helper\Data as DataHelper;
+use Lyranetwork\GlobalpayEmbedded\Model\Api\Rest\Api as GlobalpayRest;
 
 use Magento\Backend\App\Action;
 use Magento\Backend\App\Action\Context;
@@ -52,7 +52,7 @@ class Token extends Action
     /**
      * Handle the AJAX request to generate a form token for the configuration widget.
      *
-     * Reads a JSON body with shop credentials, calls the Lyra REST API to create
+     * Reads a JSON body with shop credentials, calls the Globalpay REST API to create
      * a payment token, and returns the result as a JSON response.
      *
      * @return \Magento\Framework\Controller\Result\Json
@@ -86,7 +86,7 @@ class Token extends Action
         ];
 
         try {
-            $client = new LyraRest($restUrl, $siteId, $key);
+            $client = new GlobalpayRest($restUrl, $siteId, $key);
             $result = $client->post('V4/Charge/CreatePayment', json_encode($params));
 
             if ($result['status'] != 'SUCCESS') {

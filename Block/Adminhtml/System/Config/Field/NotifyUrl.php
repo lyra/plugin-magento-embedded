@@ -1,19 +1,19 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
 
-namespace Lyranetwork\LyraEmbedded\Block\Adminhtml\System\Config\Field;
+namespace Lyranetwork\GlobalpayEmbedded\Block\Adminhtml\System\Config\Field;
 
 use Magento\Config\Block\System\Config\Form\Field;
 use Magento\Framework\Data\Form\Element\AbstractElement;
 
-use Lyranetwork\LyraEmbedded\Helper\Data as DataHelper;
+use Lyranetwork\GlobalpayEmbedded\Helper\Data as DataHelper;
 
 /**
  * Custom renderer for the notify URL.
@@ -23,7 +23,7 @@ class NotifyUrl extends Field
     /**
      * @var string
      */
-    protected $_template = 'Lyranetwork_LyraEmbedded::system/config/field/notify_url.phtml';
+    protected $_template = 'Lyranetwork_GlobalpayEmbedded::system/config/field/notify_url.phtml';
 
     /**
      * @var \Magento\Framework\Url

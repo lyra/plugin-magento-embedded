@@ -1,16 +1,16 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
 
-namespace Lyranetwork\LyraEmbedded\Block\Adminhtml\System\Config\Field;
+namespace Lyranetwork\GlobalpayEmbedded\Block\Adminhtml\System\Config\Field;
 
-use Lyranetwork\LyraEmbedded\Helper\Data;
+use Lyranetwork\GlobalpayEmbedded\Helper\Data;
 
 use Magento\Config\Block\System\Config\Form\Field;
 use Magento\Framework\Data\Form\Element\AbstractElement;
@@ -23,7 +23,7 @@ class PluginMetadata extends Field
     /**
      * @var string
      */
-    protected $_template = 'Lyranetwork_LyraEmbedded::system/config/field/plugin_metadata.phtml';
+    protected $_template = 'Lyranetwork_GlobalpayEmbedded::system/config/field/plugin_metadata.phtml';
 
     /**
      * @param \Magento\Backend\Block\Template\Context $context
@@ -69,7 +69,7 @@ class PluginMetadata extends Field
      */
     public function getSupportEmail(): string
     {
-        return \Lyranetwork\LyraEmbedded\Model\Api\Form\Api::formatSupportEmails(Data::getDefault('SUPPORT_EMAIL'), __("client support"));
+        return \Lyranetwork\GlobalpayEmbedded\Model\Api\Form\Api::formatSupportEmails(Data::getDefault('SUPPORT_EMAIL'), __("client support"));
     }
 
     /**
@@ -91,7 +91,7 @@ class PluginMetadata extends Field
         ];
 
         $links = [];
-        $docUris = \Lyranetwork\LyraEmbedded\Model\Api\Form\Api::getOnlineDocUri();
+        $docUris = \Lyranetwork\GlobalpayEmbedded\Model\Api\Form\Api::getOnlineDocUri();
         foreach ($docUris as $lang => $docUri) {
             $label = $languages[$lang] ?? $lang;
             $links[] = [

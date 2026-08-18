@@ -7,10 +7,10 @@
  * @license   See COPYING.md for license details.
  */
 
-namespace Lyranetwork\LyraEmbedded\Model\Api\Refund;
+namespace Lyranetwork\GlobalpayEmbedded\Model\Api\Refund;
 
-use Lyranetwork\LyraEmbedded\Model\Api\Form\Api as LyraApi;
-use Lyranetwork\LyraEmbedded\Model\Api\Rest\Api as LyraRest;
+use Lyranetwork\GlobalpayEmbedded\Model\Api\Form\Api as GlobalpayApi;
+use Lyranetwork\GlobalpayEmbedded\Model\Api\Rest\Api as GlobalpayRest;
 
 /**
  * Class allowing orders refund using REST WS.
@@ -61,7 +61,7 @@ class Api {
     /**
      * Constructor for refund API class.
      *
-     * @param \Lyranetwork\LyraEmbedded\Model\Api\Refund\Processor $refundProcessor
+     * @param \Lyranetwork\GlobalpayEmbedded\Model\Api\Refund\Processor $refundProcessor
      * @param string $privateKey
      * @param string $restServerUrl
      * @param string $siteId
@@ -81,7 +81,7 @@ class Api {
     /**
      * Refund money.
      *
-     * @param \Lyranetwork\LyraEmbedded\Model\Api\Refund\OrderInfo $orderInfo
+     * @param \Lyranetwork\GlobalpayEmbedded\Model\Api\Refund\OrderInfo $orderInfo
      * @param float $amount
      */
     public function refund($orderInfo, $amount, $whiteLabel = '')
@@ -94,7 +94,7 @@ class Api {
         }
 
         // Get currency.
-        $currency = LyraApi::findCurrencyByAlphaCode($orderInfo->getOrderCurrencyIsoCode(), $whiteLabel);
+        $currency = GlobalpayApi::findCurrencyByAlphaCode($orderInfo->getOrderCurrencyIsoCode(), $whiteLabel);
         $amount = round($amount, $currency->getDecimals());
         $amountInCents = $currency->convertAmountToInteger($amount);
 
@@ -241,16 +241,16 @@ class Api {
     /**
      * Get payment details for the passed order info.
      *
-     * @param \Lyranetwork\LyraEmbedded\Model\Api\Refund\OrderInfo $orderInfo
+     * @param \Lyranetwork\GlobalpayEmbedded\Model\Api\Refund\OrderInfo $orderInfo
      * @param boolean $unpaid to include or not unpaid transactions
      * @return array
      */
     private function getPaymentDetails($orderInfo)
     {
         /**
-         * @var Lyranetwork\LyraEmbedded\Model\Api\Rest\Api $client
+         * @var Lyranetwork\GlobalpayEmbedded\Model\Api\Rest\Api $client
          * */
-        $client = new LyraRest(
+        $client = new GlobalpayRest(
             $this->restServerUrl,
             $this->siteId,
             $this->privateKey
@@ -280,16 +280,16 @@ class Api {
     /**
      * Get refund details for the passed order info.
      *
-     * @param \Lyranetwork\Lyra\Model\Api\Refund\OrderInfo $orderInfo
+     * @param \Lyranetwork\Globalpay\Model\Api\Refund\OrderInfo $orderInfo
      * @param boolean $unpaid to include or not unpaid transactions
      * @return array
      */
     private function getRefundDetails($orderInfo)
     {
         /**
-         * @var Lyranetwork\Lyra\Model\Api\Rest\Api $client
+         * @var Lyranetwork\Globalpay\Model\Api\Rest\Api $client
          * */
-        $client = new LyraRest(
+        $client = new GlobalpayRest(
             $this->restServerUrl,
             $this->siteId,
             $this->privateKey
@@ -326,7 +326,7 @@ class Api {
                 $errorMessage .= ' Detailed message: ' . $answer['detailedErrorMessage'] . ' (' . $answer['detailedErrorCode'] . ').';
             }
 
-            throw new \Lyranetwork\LyraEmbedded\Model\Api\Refund\WsException($errorMessage, $answer['errorCode']);
+            throw new \Lyranetwork\GlobalpayEmbedded\Model\Api\Refund\WsException($errorMessage, $answer['errorCode']);
         } elseif (! empty($expectedStatuses) && ! in_array($answer['detailedStatus'], $expectedStatuses, true)) {
             throw new \Exception(sprintf($this->refundProcessor->translate('Unexpected transaction status received (%1$s).'), $answer['detailedStatus']));
         }
@@ -395,8 +395,8 @@ class Api {
 
         $amount = $currency->convertAmountToFloat($amountInCents, $currency->getDecimals());
         $successStatuses = array_merge(
-            LyraApi::getSuccessStatuses(),
-            LyraApi::getPendingStatuses()
+            GlobalpayApi::getSuccessStatuses(),
+            GlobalpayApi::getPendingStatuses()
         );
 
         $transStatus = $transaction['detailedStatus'];
@@ -404,9 +404,9 @@ class Api {
         $commentText = $orderInfo->getOrderUserInfo();
 
         /**
-         * @var Lyranetwork\LyraEmbedded\Model\Api\Rest\Api $client
+         * @var Lyranetwork\GlobalpayEmbedded\Model\Api\Rest\Api $client
          */
-        $client = new LyraRest(
+        $client = new GlobalpayRest(
             $this->restServerUrl,
             $this->siteId,
             $this->privateKey

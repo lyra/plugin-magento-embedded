@@ -1,7 +1,7 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -66,7 +66,7 @@ $publicKey = $block->getPublicKey();
         });
 
         async function createFormToken(shopConfig) {
-            return await fetch('<?= $block->getUrl("lyra_embedded/widget/token") ?>?form_key=' + window.FORM_KEY, {
+            return await fetch('<?= $block->getUrl("globalpay_embedded/widget/token") ?>?form_key=' + window.FORM_KEY, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

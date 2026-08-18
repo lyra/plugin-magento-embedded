@@ -2,12 +2,12 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
     <default>
         <payment>
-            <lyra_embedded>
-                <model>Lyranetwork\LyraEmbedded\Model\PaymentMethod</model>
+            <globalpay_embedded>
+                <model>Lyranetwork\GlobalpayEmbedded\Model\PaymentMethod</model>
                 <active>1</active>
                 <payment_action>authorize</payment_action>
-                <notify_url>lyra_embedded/payment/notify</notify_url>
-            </lyra_embedded>
+                <notify_url>globalpay_embedded/payment/notify</notify_url>
+            </globalpay_embedded>
         </payment>
     </default>
 </config>

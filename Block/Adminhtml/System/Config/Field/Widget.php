@@ -1,16 +1,16 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
 
-namespace Lyranetwork\LyraEmbedded\Block\Adminhtml\System\Config\Field;
+namespace Lyranetwork\GlobalpayEmbedded\Block\Adminhtml\System\Config\Field;
 
-use Lyranetwork\LyraEmbedded\Helper\Data;
+use Lyranetwork\GlobalpayEmbedded\Helper\Data;
 
 use Magento\Config\Block\System\Config\Form\Field;
 use Magento\Framework\Data\Form\Element\AbstractElement;
@@ -23,21 +23,21 @@ class Widget extends Field
     /**
      * @var string
      */
-    protected $_template = 'Lyranetwork_LyraEmbedded::system/config/field/widget.phtml';
+    protected $_template = 'Lyranetwork_GlobalpayEmbedded::system/config/field/widget.phtml';
 
     /**
-     * @var \Lyranetwork\LyraEmbedded\Helper\Data
+     * @var \Lyranetwork\GlobalpayEmbedded\Helper\Data
      */
     protected $dataHelper;
 
     /**
      * @param \Magento\Backend\Block\Template\Context $context
-     * @param \Lyranetwork\LyraEmbedded\Helper\Data $helper
+     * @param \Lyranetwork\GlobalpayEmbedded\Helper\Data $helper
      * @param array $data
      */
     public function __construct(
         \Magento\Backend\Block\Template\Context $context,
-        \Lyranetwork\LyraEmbedded\Helper\Data $dataHelper,
+        \Lyranetwork\GlobalpayEmbedded\Helper\Data $dataHelper,
         array $data = []
     ) {
         parent::__construct($context, $data);
@@ -81,7 +81,7 @@ class Widget extends Field
     }
 
     /**
-     * Returns the base URL for Lyra static resources.
+     * Returns the base URL for Globalpay static resources.
      *
      * @return string Static resources base URL
      */
@@ -122,7 +122,7 @@ class Widget extends Field
             return $widgetField->getName();
         }
 
-        return 'groups[lyra_embedded][fields][models][value]';
+        return 'groups[globalpay_embedded][fields][models][value]';
     }
 
     /**

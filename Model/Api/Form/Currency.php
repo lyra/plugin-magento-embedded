@@ -7,7 +7,7 @@
  * @license   See COPYING.md for license details.
  */
 
-namespace Lyranetwork\LyraEmbedded\Model\Api\Form;
+namespace Lyranetwork\GlobalpayEmbedded\Model\Api\Form;
 
 /**
  * Class representing a currency, used for converting alpha/numeric ISO codes and float/integer amounts.

@@ -13,7 +13,7 @@
 			"registration.php"
 		],
 		"psr-4" : {
-			"Lyranetwork\\LyraEmbedded\\" : ""
+			"Lyranetwork\\GlobalpayEmbedded\\" : ""
 		}
 	}
 }

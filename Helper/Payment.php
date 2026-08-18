@@ -1,19 +1,19 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
 
-namespace Lyranetwork\LyraEmbedded\Helper;
+namespace Lyranetwork\GlobalpayEmbedded\Helper;
 
-use Lyranetwork\LyraEmbedded\Helper\Data as DataHelper;
-use Lyranetwork\LyraEmbedded\Helper\Rest as RestHelper;
-use Lyranetwork\LyraEmbedded\Model\Api\Form\Api as LyraApi;
-use Lyranetwork\LyraEmbedded\Model\ResponseException;
+use Lyranetwork\GlobalpayEmbedded\Helper\Data as DataHelper;
+use Lyranetwork\GlobalpayEmbedded\Helper\Rest as RestHelper;
+use Lyranetwork\GlobalpayEmbedded\Model\Api\Form\Api as GlobalpayApi;
+use Lyranetwork\GlobalpayEmbedded\Model\ResponseException;
 
 /**
  * Payment helper holding shared keys used to store data in session/additional information.
@@ -23,17 +23,17 @@ class Payment
     /**
      * Key to save payment token data in additional information.
      */
-    const TOKEN_DATA = 'lyra_token_data';
+    const TOKEN_DATA = 'globalpay_token_data';
 
     /**
      * Key to save the payment token value.
      */
-    const TOKEN = 'lyra_token_data_token';
+    const TOKEN = 'globalpay_token_data_token';
 
     /**
      * Key to save REST API error message for display in checkout (TEST mode only).
      */
-    const REST_ERROR_MESSAGE = 'lyra_rest_error';
+    const REST_ERROR_MESSAGE = 'globalpay_rest_error';
 
     /**
      * Result constant indicating a successful payment.
@@ -53,17 +53,17 @@ class Payment
     /**
      * Key to store the wallet type used for the payment.
      */
-    const WALLET = 'lyra_wallet';
+    const WALLET = 'globalpay_wallet';
 
     /**
      * Key to store risk-control results in additional information.
      */
-    const RISK_CONTROL = 'lyra_risk_control';
+    const RISK_CONTROL = 'globalpay_risk_control';
 
     /**
      * Key to store risk-assessment results in additional information.
      */
-    const RISK_ASSESSMENT = 'lyra_risk_assessment';
+    const RISK_ASSESSMENT = 'globalpay_risk_assessment';
 
     /**
      * @var \Magento\Framework\Registry
@@ -71,12 +71,12 @@ class Payment
     private $registry;
 
     /**
-     * @var \Lyranetwork\LyraEmbedded\Helper\Data
+     * @var \Lyranetwork\GlobalpayEmbedded\Helper\Data
      */
     private $dataHelper;
 
     /**
-     * @var \Lyranetwork\LyraEmbedded\Helper\Rest
+     * @var \Lyranetwork\GlobalpayEmbedded\Helper\Rest
      */
     private $restHelper;
 
@@ -261,10 +261,10 @@ class Payment
     public function nextOrderState(\Magento\Sales\Model\Order $order, array $transaction): \Magento\Framework\DataObject
     {
         $transactionStatus = $transaction["status"] ?? "";
-        if (LyraApi::isToValidatePayment($transactionStatus)) {
-            $newStatus = 'lyra_embedded_to_validate';
+        if (GlobalpayApi::isToValidatePayment($transactionStatus)) {
+            $newStatus = 'globalpay_embedded_to_validate';
             $newState = \Magento\Sales\Model\Order::STATE_PAYMENT_REVIEW;
-        } elseif (LyraApi::isPendingPayment($transactionStatus)) {
+        } elseif (GlobalpayApi::isPendingPayment($transactionStatus)) {
             $newStatus = 'payment_review';
             $newState = \Magento\Sales\Model\Order::STATE_PAYMENT_REVIEW;
         } else {
@@ -324,8 +324,8 @@ class Payment
             $order->getPayment()->unsAdditionalInformation(self::REST_ERROR_MESSAGE);
         }
 
-        $currencyCode = LyraApi::getCurrencyNumCode($paymentResult['currency']);
-        $currency = LyraApi::findCurrencyByNumCode($currencyCode);
+        $currencyCode = GlobalpayApi::getCurrencyNumCode($paymentResult['currency']);
+        $currency = GlobalpayApi::findCurrencyByNumCode($currencyCode);
 
         $orderDetails = $this->restHelper->getProperty($answer, 'orderDetails');
         if ($authorizedAmount = $this->restHelper->getProperty($orderDetails, 'orderTotalAmount')) {
@@ -452,7 +452,7 @@ class Payment
 
             if ($effectiveAmount && ($paymentResult['currency'] !== $effectiveAmount)) {
                 // Effective amount.
-                $effectiveCurrency = LyraApi::findCurrencyByNumCode(LyraApi::getCurrencyNumCode($effectiveCurrencyCode));
+                $effectiveCurrency = GlobalpayApi::findCurrencyByNumCode(GlobalpayApi::getCurrencyNumCode($effectiveCurrencyCode));
 
                 $effectiveAmount = round(
                     $effectiveCurrency->convertAmountToFloat($effectiveAmount),
@@ -662,9 +662,9 @@ class Payment
         }
 
         $tranStatus = $paymentResult['status'];
-        if ($registerOrder && ! LyraApi::isToValidatePayment($tranStatus)) {
-            $currencyCode = LyraApi::getCurrencyNumCode($paymentResult['currency']);
-            $currency = LyraApi::findCurrencyByNumCode($currencyCode);
+        if ($registerOrder && ! GlobalpayApi::isToValidatePayment($tranStatus)) {
+            $currencyCode = GlobalpayApi::getCurrencyNumCode($paymentResult['currency']);
+            $currency = GlobalpayApi::findCurrencyByNumCode($currencyCode);
             $effectiveAmount = $paymentResult['effectiveAmount'];
             $totalPaid = round($currency->convertAmountToFloat($effectiveAmount), $currency->getDecimals());
         } else {
@@ -677,7 +677,7 @@ class Payment
             foreach ($orderTransactions as $transaction) {
                 $additionalInfo = $transaction->getAdditionalInformation(\Magento\Sales\Model\Order\Payment\Transaction::RAW_DETAILS);
                 $status = $additionalInfo['Transaction Status'];
-                if (! $status || LyraApi::isPendingPayment($status)) {
+                if (! $status || GlobalpayApi::isPendingPayment($status)) {
                     continue;
                 }
 
@@ -699,11 +699,11 @@ class Payment
      */
     public function convertTransactionType(string $transStatus): string
     {
-        if (LyraApi::isPendingPayment($transStatus)) {
+        if (GlobalpayApi::isPendingPayment($transStatus)) {
             return \Magento\Sales\Model\Order\Payment\Transaction::TYPE_AUTH;
         }
 
-        if (LyraApi::isAcceptedPayment($transStatus)) {
+        if (GlobalpayApi::isAcceptedPayment($transStatus)) {
             return \Magento\Sales\Model\Order\Payment\Transaction::TYPE_CAPTURE;
         }
 
@@ -801,14 +801,14 @@ class Payment
     public function createRefundTransaction($payment, $refundResult, $createCreditMemo = false)
     {
         // Save paid amount.
-        $currencyCode = LyraApi::getCurrencyNumCode($refundResult['currency']);
-        $currency = LyraApi::findCurrencyByNumCode($currencyCode);
+        $currencyCode = GlobalpayApi::getCurrencyNumCode($refundResult['currency']);
+        $currency = GlobalpayApi::findCurrencyByNumCode($currencyCode);
         $amount = round(
             $currency->convertAmountToFloat($refundResult['amount']),
             $currency->getDecimals()
         );
 
-        // Try to create credit memo for refund from Lyra BO.
+        // Try to create credit memo for refund from Globalpay BO.
         if ($createCreditMemo) {
             $order = $payment->getOrder();
 
@@ -855,7 +855,7 @@ class Payment
         $effectiveCurrencyCode = $refundResult['effectiveCurrency'];
         $effectiveAmount = $refundResult['effectiveAmount'];
         if ($effectiveCurrencyCode && ($refundResult['currency'] !== $effectiveCurrencyCode)) {
-            $effectiveCurrency = LyraApi::findCurrencyByNumCode(LyraApi::getCurrencyNumCode($effectiveCurrencyCode));
+            $effectiveCurrency = GlobalpayApi::findCurrencyByNumCode(GlobalpayApi::getCurrencyNumCode($effectiveCurrencyCode));
 
             $effectiveAmount = round(
                 $effectiveCurrency->convertAmountToFloat($effectiveAmount),

@@ -1,17 +1,17 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
 
-namespace Lyranetwork\LyraEmbedded\Controller\Payment;
+namespace Lyranetwork\GlobalpayEmbedded\Controller\Payment;
 
-use Lyranetwork\LyraEmbedded\Helper\Data;
-use Lyranetwork\LyraEmbedded\Model\Api\Form\Api as LyraApi;
+use Lyranetwork\GlobalpayEmbedded\Helper\Data;
+use Lyranetwork\GlobalpayEmbedded\Model\Api\Form\Api as GlobalpayApi;
 
 use Magento\Framework\App\Action\Action;
 use Magento\Framework\App\Action\Context;
@@ -39,12 +39,12 @@ class Token extends Action
     private $resultJsonFactory;
 
     /**
-     * @var \Lyranetwork\LyraEmbedded\Helper\Data
+     * @var \Lyranetwork\GlobalpayEmbedded\Helper\Data
      */
     private $dataHelper;
 
     /**
-     * @var \Lyranetwork\LyraEmbedded\Model\PaymentMethod
+     * @var \Lyranetwork\GlobalpayEmbedded\Model\PaymentMethod
      */
     private $paymentMethod;
 
@@ -57,16 +57,16 @@ class Token extends Action
      * @param Context $context Action context
      * @param \Magento\Framework\Data\Form\FormKey\Validator $formKeyValidator Form key validator
      * @param \Magento\Framework\Controller\Result\JsonFactory $resultJsonFactory JSON result factory
-     * @param \Lyranetwork\LyraEmbedded\Helper\Data $dataHelper Module data helper
-     * @param \Lyranetwork\LyraEmbedded\Model\PaymentMethod $paymentMethod Payment method service
+     * @param \Lyranetwork\GlobalpayEmbedded\Helper\Data $dataHelper Module data helper
+     * @param \Lyranetwork\GlobalpayEmbedded\Model\PaymentMethod $paymentMethod Payment method service
      * @param \Magento\Quote\Api\CartRepositoryInterface $quoteRepository Quote repository
      */
     public function __construct(
         Context $context,
         \Magento\Framework\Data\Form\FormKey\Validator $formKeyValidator,
         \Magento\Framework\Controller\Result\JsonFactory $resultJsonFactory,
-        \Lyranetwork\LyraEmbedded\Helper\Data $dataHelper,
-        \Lyranetwork\LyraEmbedded\Model\PaymentMethod  $paymentMethod,
+        \Lyranetwork\GlobalpayEmbedded\Helper\Data $dataHelper,
+        \Lyranetwork\GlobalpayEmbedded\Model\PaymentMethod  $paymentMethod,
         \Magento\Quote\Api\CartRepositoryInterface $quoteRepository
     ) {
         parent::__construct($context);
@@ -85,7 +85,7 @@ class Token extends Action
      */
     public function execute()
     {
-        $action = $this->getRequest()->getParam('lyra_action');
+        $action = $this->getRequest()->getParam('globalpay_action');
         if (! $action) {
             return $this->ajaxErrorResponse(400, 'Missing action parameter.');
         }
@@ -157,10 +157,10 @@ class Token extends Action
             case self::GET_TOKEN_AMOUNT_IN_CENTS:
                 $amount = $this->getRequest()->getParam('displayAmount');
                 $currencyCode = $this->getRequest()->getParam('displayCurrency');
-                $currency = $currencyCode ? LyraApi::findCurrencyByAlphaCode($currencyCode) : null;
+                $currency = $currencyCode ? GlobalpayApi::findCurrencyByAlphaCode($currencyCode) : null;
                 if (! $currency) {
                     $currencyCode = $this->getRequest()->getParam('baseCurrency');
-                    $currency = $currencyCode ? LyraApi::findCurrencyByAlphaCode($currencyCode) : null;
+                    $currency = $currencyCode ? GlobalpayApi::findCurrencyByAlphaCode($currencyCode) : null;
                     $amount = $this->getRequest()->getParam('baseAmount');
                 }
 

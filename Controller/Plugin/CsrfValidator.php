@@ -1,14 +1,14 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
 
-namespace Lyranetwork\LyraEmbedded\Controller\Plugin;
+namespace Lyranetwork\GlobalpayEmbedded\Controller\Plugin;
 
 /**
  * Class: CsrfValidator
@@ -39,7 +39,7 @@ class CsrfValidator
         $controllerName = $request->getControllerName();
         $actionName = $request->getActionName();
 
-        if ($moduleName === 'lyra_embedded' && $controllerName ==='payment' && in_array($actionName, ['notify', 'response'])) {
+        if ($moduleName === 'globalpay_embedded' && $controllerName ==='payment' && in_array($actionName, ['notify', 'response'])) {
             return; // Skip CSRF check.
         }
 

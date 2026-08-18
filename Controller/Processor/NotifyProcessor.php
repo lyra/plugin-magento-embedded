@@ -1,18 +1,18 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\LyraEmbedded\Controller\Processor;
+namespace Lyranetwork\GlobalpayEmbedded\Controller\Processor;
 
-use Lyranetwork\LyraEmbedded\Helper\Data as DataHelper;
-use Lyranetwork\LyraEmbedded\Helper\Rest as RestHelper;
-use Lyranetwork\LyraEmbedded\Helper\Payment as PaymentHelper;
-use Lyranetwork\LyraEmbedded\Model\Api\Form\Api as LyraApi;
+use Lyranetwork\GlobalpayEmbedded\Helper\Data as DataHelper;
+use Lyranetwork\GlobalpayEmbedded\Helper\Rest as RestHelper;
+use Lyranetwork\GlobalpayEmbedded\Helper\Payment as PaymentHelper;
+use Lyranetwork\GlobalpayEmbedded\Model\Api\Form\Api as GlobalpayApi;
 
 class NotifyProcessor
 {
@@ -63,7 +63,7 @@ class NotifyProcessor
 
         $reviewStatuses = [
             'payment_review',
-            'lyra_embedded_to_validate'
+            'globalpay_embedded_to_validate'
         ];
 
         $orderCycle = $answer['orderCycle'] ?? '';
@@ -73,11 +73,11 @@ class NotifyProcessor
         if ($orderStatus === 'pending_payment' || in_array($orderStatus, $reviewStatuses)) {
             $this->dataHelper->log("Order #{$order->getIncrementId()} is waiting for payment.");
 
-            if (LyraApi::isAcceptedPayment($transactionStatus)) {
+            if (GlobalpayApi::isAcceptedPayment($transactionStatus)) {
                 $this->dataHelper->log("Payment for order #{$order->getIncrementId()} has been confirmed by notification URL.");
 
                 $stateObject = $this->paymentHelper->nextOrderState($order, $paymentResult);
-                $isPendingPayment = LyraApi::isPendingPayment($transactionStatus);
+                $isPendingPayment = GlobalpayApi::isPendingPayment($transactionStatus);
                 if ($orderStatus === $stateObject->getStatus()) {
                     // Payment status is unchanged display notification url confirmation message.
                     return $isPendingPayment ? 'payment_pending_already_done' : 'payment_ok_already_done';
@@ -117,12 +117,12 @@ class NotifyProcessor
                 'complete' // Case of virtual orders.
             ];
 
-            if ($order->isCanceled() && LyraApi::isAcceptedPayment($transactionStatus)) {
+            if ($order->isCanceled() && GlobalpayApi::isAcceptedPayment($transactionStatus)) {
                 $this->paymentHelper->unCancelOrder($order, $answer);
 
                 // Display notification URL confirmation message.
-                return LyraApi::isPendingPayment($transactionStatus) ? 'payment_pending' : 'payment_ok';
-            } elseif (LyraApi::isAcceptedPayment($transactionStatus) && in_array($order->getStatus(), $successStatuses)) {
+                return GlobalpayApi::isPendingPayment($transactionStatus) ? 'payment_pending' : 'payment_ok';
+            } elseif (GlobalpayApi::isAcceptedPayment($transactionStatus) && in_array($order->getStatus(), $successStatuses)) {
                 $this->dataHelper->log("Order #{$order->getIncrementId()} is confirmed.");
 
                 if ($paymentResult['operationType'] === 'CREDIT') {
@@ -141,7 +141,7 @@ class NotifyProcessor
                 $this->paymentHelper->updateTotalPaidAmount($order, $answer);
 
                 return 'payment_ok_already_done';
-            } elseif ($order->isCanceled() && ! LyraApi::isAcceptedPayment($transactionStatus)) {
+            } elseif ($order->isCanceled() && ! GlobalpayApi::isAcceptedPayment($transactionStatus)) {
                 $this->dataHelper->log("Order #{$order->getIncrementId()} cancellation is confirmed.");
 
                 return 'payment_ko_already_done';

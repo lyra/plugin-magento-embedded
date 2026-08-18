@@ -1,14 +1,14 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
 
-namespace Lyranetwork\LyraEmbedded\Controller\Plugin;
+namespace Lyranetwork\GlobalpayEmbedded\Controller\Plugin;
 
 /**
  * Class: SessionChecker
@@ -21,7 +21,7 @@ class SessionChecker
      * Array
      */
     const PAYMENT_RETURN_PATHS = [
-        'lyra_embedded/payment/response',
+        'globalpay_embedded/payment/response',
         'admin/sales/order/view'
     ];
 
@@ -51,7 +51,7 @@ class SessionChecker
             return false;
         }
 
-        if ($this->request->getFrontName() !== 'lyra_embedded') {
+        if ($this->request->getFrontName() !== 'globalpay_embedded') {
             return true;
         }
 

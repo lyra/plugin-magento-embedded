@@ -2,7 +2,7 @@
 <!--
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -13,7 +13,7 @@
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <body>
         <referenceContainer name="head.additional">
-            <block class="Lyranetwork\LyraEmbedded\Block\Payment\Head" name="lyra_embedded_rest_head" template="Lyranetwork_LyraEmbedded::payment/head.phtml" />
+            <block class="Lyranetwork\GlobalpayEmbedded\Block\Payment\Head" name="globalpay_embedded_rest_head" template="Lyranetwork_GlobalpayEmbedded::payment/head.phtml" />
         </referenceContainer>
 
         <referenceBlock name="checkout.root">
@@ -31,10 +31,10 @@
                                                         <item name="renders" xsi:type="array">
                                                             <!-- merged with checkout.js.checkout.steps.billing-step.payment.renders -->
                                                             <item name="children" xsi:type="array">
-                                                                <item name="lyra-embedded-payments" xsi:type="array">
-                                                                    <item name="component" xsi:type="string">Lyranetwork_LyraEmbedded/js/view/payment/lyra-payments</item>
+                                                                <item name="globalpay-embedded-payments" xsi:type="array">
+                                                                    <item name="component" xsi:type="string">Lyranetwork_GlobalpayEmbedded/js/view/payment/globalpay-payments</item>
                                                                     <item name="methods" xsi:type="array">
-                                                                        <item name="lyra_embedded" xsi:type="array">
+                                                                        <item name="globalpay_embedded" xsi:type="array">
                                                                             <item name="isBillingAddressRequired" xsi:type="boolean">true</item>
                                                                         </item>
                                                                     </item>

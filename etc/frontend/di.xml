@@ -2,7 +2,7 @@
 <!--
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -14,7 +14,7 @@
     <type name="Magento\Checkout\Model\CompositeConfigProvider">
         <arguments>
             <argument name="configProviders" xsi:type="array">
-                <item name="lyra_embedded_config_provider" xsi:type="object">Lyranetwork\LyraEmbedded\Model\Payment\ConfigProvider</item>
+                <item name="globalpay_embedded_config_provider" xsi:type="object">Lyranetwork\GlobalpayEmbedded\Model\Payment\ConfigProvider</item>
             </argument>
         </arguments>
     </type>

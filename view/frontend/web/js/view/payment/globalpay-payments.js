@@ -1,6 +1,6 @@
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -20,8 +20,8 @@ define(
         'use strict';
         rendererList.push(
             {
-                type: 'lyra_embedded',
-                component: 'Lyranetwork_LyraEmbedded/js/view/payment/method-renderer/lyra-embedded'
+                type: 'globalpay_embedded',
+                component: 'Lyranetwork_GlobalpayEmbedded/js/view/payment/method-renderer/globalpay-embedded'
             }
         );
 

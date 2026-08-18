@@ -2,7 +2,7 @@
 <!--
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network and contributors
@@ -15,44 +15,44 @@
     <policies>
         <policy id="script-src">
             <values>
-                <value id="LYRA_EMBEDDED_STATIC_URL_RESSOURCES" type="host">https://static.lyra.com/static/</value>
+                <value id="GLOBALPAY_EMBEDDED_STATIC_URL_RESSOURCES" type="host">https://static.globalpayredeban.com/static/</value>
             </values>
         </policy>
 
         <policy id="img-src">
             <values>
-                <value id="LYRA_EMBEDDED_STATIC_URL_RESSOURCES" type="host">https://static.lyra.com/static/</value>
+                <value id="GLOBALPAY_EMBEDDED_STATIC_URL_RESSOURCES" type="host">https://static.globalpayredeban.com/static/</value>
                 <value id="data_image" type="host">data:</value>
             </values>
         </policy>
 
         <policy id="style-src">
             <values>
-                <value id="LYRA_EMBEDDED_STATIC_URL_RESSOURCES" type="host">https://static.lyra.com/static/</value>
+                <value id="GLOBALPAY_EMBEDDED_STATIC_URL_RESSOURCES" type="host">https://static.globalpayredeban.com/static/</value>
             </values>
         </policy>
 
         <policy id="font-src">
             <values>
-                <value id="LYRA_EMBEDDED_STATIC_URL_RESSOURCES" type="host">https://static.lyra.com/static/</value>
+                <value id="GLOBALPAY_EMBEDDED_STATIC_URL_RESSOURCES" type="host">https://static.globalpayredeban.com/static/</value>
             </values>
         </policy>
 
         <policy id="frame-src">
             <values>
-                <value id="LYRA_EMBEDDED_STATIC_URL_RESSOURCES" type="host">https://static.lyra.com/static/</value>
+                <value id="GLOBALPAY_EMBEDDED_STATIC_URL_RESSOURCES" type="host">https://static.globalpayredeban.com/static/</value>
             </values>
         </policy>
 
         <policy id="form-action">
             <values>
-                <value id="LYRA_EMBEDDED_STATIC_URL_RESSOURCES" type="host">https://static.lyra.com/static/</value>
+                <value id="GLOBALPAY_EMBEDDED_STATIC_URL_RESSOURCES" type="host">https://static.globalpayredeban.com/static/</value>
             </values>
         </policy>
 
         <policy id="default-src">
             <values>
-                <value id="LYRA_EMBEDDED_STATIC_URL_RESSOURCES" type="host">https://static.lyra.com/static/</value>
+                <value id="GLOBALPAY_EMBEDDED_STATIC_URL_RESSOURCES" type="host">https://static.globalpayredeban.com/static/</value>
             </values>
         </policy>
     </policies>

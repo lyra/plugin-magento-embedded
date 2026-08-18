@@ -1,16 +1,16 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
 
-namespace Lyranetwork\LyraEmbedded\Helper;
+namespace Lyranetwork\GlobalpayEmbedded\Helper;
 
-use Lyranetwork\LyraEmbedded\Model\Api\Form\Api as LyraApi;
+use Lyranetwork\GlobalpayEmbedded\Model\Api\Form\Api as GlobalpayApi;
 
 use Magento\Payment\Helper\Data as PaymentHelper;
 use Magento\Backend\Model\Session\Quote;
@@ -26,12 +26,12 @@ use Magento\Framework\App\Filesystem\DirectoryList;
 
 /**
  * Helper providing configuration access, logging and common utilities
- * used across the Lyra Collect Magento 2 module.
+ * used across the GlobalPay Magento 2 module.
  */
 class Data extends \Magento\Framework\App\Helper\AbstractHelper
 {
-    const METHOD_CODE = 'lyra_embedded';
-    const LAST_REAL_ID = 'lyra_last_real_id';
+    const METHOD_CODE = 'globalpay_embedded';
+    const LAST_REAL_ID = 'globalpay_last_real_id';
 
     public static $abandonedStatuses = [
         'ABANDONED',
@@ -61,12 +61,12 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     /**
      * @var string The REST API base URL
      */
-    private static $REST_URL = 'https://api.lyra.com/api-payment/';
+    private static $REST_URL = 'https://api.globalpayredeban.com/api-payment/';
 
     /**
      * @var string The static resources base URL
      */
-    private static $STATIC_URL = 'https://static.lyra.com/static/';
+    private static $STATIC_URL = 'https://static.globalpayredeban.com/static/';
 
     /**
      * @var string The epsilon resources path
@@ -76,7 +76,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     /**
      * @var string The default language
      */
-    private static $LANGUAGE = 'en';
+    private static $LANGUAGE = 'es';
 
     /**
      * Store manager instance.
@@ -88,7 +88,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     /**
      * Module logger.
      *
-     * @var \Lyranetwork\LyraEmbedded\Model\Logger\Lyra
+     * @var \Lyranetwork\GlobalpayEmbedded\Model\Logger\Globalpay
      */
     protected $logger;
 
@@ -183,7 +183,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
      *
      * @param \Magento\Framework\App\Helper\Context $context Helper context
      * @param \Magento\Store\Model\StoreManagerInterface $storeManager Store manager
-     * @param \Lyranetwork\LyraEmbedded\Model\Logger\Lyra $logger Module logger
+     * @param \Lyranetwork\GlobalpayEmbedded\Model\Logger\Globalpay $logger Module logger
      * @param \Magento\Framework\App\State $appState Application state
      * @param \Magento\Framework\HTTP\PhpEnvironment\RemoteAddress $remoteAddress Remote address helper
      * @param \Magento\Framework\App\ProductMetadataInterface $productMetadata Product metadata provider
@@ -203,7 +203,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     public function __construct(
         \Magento\Framework\App\Helper\Context $context,
         \Magento\Store\Model\StoreManagerInterface $storeManager,
-        \Lyranetwork\LyraEmbedded\Model\Logger\Lyra $logger,
+        \Lyranetwork\GlobalpayEmbedded\Model\Logger\Globalpay $logger,
         \Magento\Framework\App\State $appState,
         \Magento\Framework\HTTP\PhpEnvironment\RemoteAddress $remoteAddress,
         \Magento\Framework\App\ProductMetadataInterface $productMetadata,
@@ -255,7 +255,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     }
 
     /**
-     * Returns the URL to Lyra epsilon static resources.
+     * Returns the URL to Globalpay epsilon static resources.
      *
      * @return string
      */
@@ -278,7 +278,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
         // Will return the Magento version.
         $cmsVersion = $this->productMetadata->getVersion();
 
-        return $contrib . '/' . $cmsVersion . '/' . LyraApi::shortPhpVersion();
+        return $contrib . '/' . $cmsVersion . '/' . GlobalpayApi::shortPhpVersion();
     }
 
     /**
@@ -391,7 +391,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
             $scope = ScopeInterface::SCOPE_STORE;
         }
 
-        $value = $this->scopeConfig->getValue('payment/lyra_embedded/' . $field, $scope, $storeId);
+        $value = $this->scopeConfig->getValue('payment/globalpay_embedded/' . $field, $scope, $storeId);
 
         return is_string($value) ? trim($value) : $value;
     }
@@ -410,7 +410,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
         $version = self::getDefault('PLUGIN_VERSION');
         $ipAddress = "[IP = {$this->getIpAddress()}]";
 
-        $log = 'lyra ' . $version;
+        $log = 'globalpay ' . $version;
         $log .= ' - ' . $currentMethod;
         $log .= ' : ' . $message;
         $log .= ' ' . $ipAddress;
@@ -564,7 +564,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
      */
     public function getNotifyUrl(): string
     {
-        $path = $this->scopeConfig->getValue('payment/lyra_embedded/notify_url') ?? '';
+        $path = $this->scopeConfig->getValue('payment/globalpay_embedded/notify_url') ?? '';
 
         return $this->_getUrl('', ['_direct' => $path, '_secure' => true]);
     }
@@ -579,7 +579,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
      */
     public function getReturnUrl(): string
     {
-        return $this->_getUrl('lyra_embedded/payment/response', ['_secure' => true]);
+        return $this->_getUrl('globalpay_embedded/payment/response', ['_secure' => true]);
     }
 
     /**
@@ -629,17 +629,17 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     }
 
     /**
-     * Return the two-letter ISO language code for the current locale.
+     * Return the two-letter ISO language code for the currest locale.
      *
-     * Falls back to the configured default language when the resolved locale
+     * Falls back to the configured default language whes the resolved locale
      * is not supported by the payment gateway.
      *
-     * @return string Two-letter lowercase language code (e.g. "en", "fr")
+     * @return string Two-letter lowercase language code (e.g. "es", "fr")
      */
     public function getLanguage(): string
     {
         $lang = strtolower(substr($this->getLocale(), 0, 2));
-        if (! LyraApi::isSupportedLanguage($lang)) {
+        if (! GlobalpayApi::isSupportedLanguage($lang)) {
             $lang = self::getDefault('LANGUAGE');
         }
 
@@ -656,10 +656,10 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     public function getLogoImageSrc(string $name): string|false
     {
         // Default logo from the installed plugin.
-        $asset = $this->assetRepo->createAsset('Lyranetwork_LyraEmbedded::images/' . $name);
+        $asset = $this->assetRepo->createAsset('Lyranetwork_GlobalpayEmbedded::images/' . $name);
 
         if ($this->isPublishFileImageExists($asset->getRelativeSourceFilePath())) {
-            return $this->getViewFileUrl('Lyranetwork_LyraEmbedded::images/' . $name);
+            return $this->getViewFileUrl('Lyranetwork_GlobalpayEmbedded::images/' . $name);
         }
 
         return false;

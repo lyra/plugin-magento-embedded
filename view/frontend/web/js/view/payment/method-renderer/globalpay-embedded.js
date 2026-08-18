@@ -1,6 +1,6 @@
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -62,7 +62,7 @@ define(
 
         return Component.extend({
             defaults: {
-                template: 'Lyranetwork_LyraEmbedded/payment/lyra-embedded',
+                template: 'Lyranetwork_GlobalpayEmbedded/payment/globalpay-embedded',
                 payload: null,
                 redirectAfterPlaceOrder: false
             },
@@ -121,9 +121,9 @@ define(
                         return;
                     }
 
-                    $('#lyra_embedded_message').html('').hide();
+                    $('#globalpay_embedded_message').html('').hide();
 
-                    let formConfig = window.checkoutConfig.payment.lyra_embedded.formConfig;
+                    let formConfig = window.checkoutConfig.payment.globalpay_embedded.formConfig;
                     formConfig.formToken = me.getFormToken();
 
                     KR.setFormConfig(formConfig).then(
@@ -213,11 +213,11 @@ define(
                     return;
                 }
 
-                if ($('#lyra_embedded').length === 0) {
+                if ($('#globalpay_embedded').length === 0) {
                     return;
                 }
 
-                if (!quote.paymentMethod() || !quote.paymentMethod().hasOwnProperty('method') || quote.paymentMethod().method !== 'lyra_embedded') {
+                if (!quote.paymentMethod() || !quote.paymentMethod().hasOwnProperty('method') || quote.paymentMethod().method !== 'globalpay_embedded') {
                     // Not our payment method, do not refresh.
                     return;
                 }
@@ -242,7 +242,7 @@ define(
                 const me = this;
 
                 storage.post(
-                    url.build('lyra_embedded/payment/token?lyra_action=get_token_amount_in_cents' + '&displayAmount=' + displayAmount + '&displayCurrency=' + displayCurrency + '&baseAmount=' + baseAmount + '&baseCurrency=' + baseCurrency + '&form_key=' + $.mage.cookies.get('form_key'))
+                    url.build('globalpay_embedded/payment/token?globalpay_action=get_token_amount_in_cents' + '&displayAmount=' + displayAmount + '&displayCurrency=' + displayCurrency + '&baseAmount=' + baseAmount + '&baseCurrency=' + baseCurrency + '&form_key=' + $.mage.cookies.get('form_key'))
                 ).done(function (response) {
                     if (response.amountInCents && krAmount && response.amountInCents !== krAmount) {
                         // Refresh token since the amount in the embedded form is not up to date.
@@ -279,13 +279,13 @@ define(
                 fullScreenLoader.startLoader();
 
                 storage.post(
-                    url.build('lyra_embedded/payment/token?lyra_action=refresh_token&form_key=' + $.mage.cookies.get('form_key'))
+                    url.build('globalpay_embedded/payment/token?globalpay_action=refresh_token&form_key=' + $.mage.cookies.get('form_key'))
                 ).done(function (response) {
                     if (response.token) {
-                        $('#lyra_embedded_message').html('').hide();
-                        window.checkoutConfig.payment.lyra_embedded.formToken = response.token;
+                        $('#globalpay_embedded_message').html('').hide();
+                        window.checkoutConfig.payment.globalpay_embedded.formToken = response.token;
 
-                        let formConfig = window.checkoutConfig.payment.lyra_embedded.formConfig;
+                        let formConfig = window.checkoutConfig.payment.globalpay_embedded.formConfig;
                         formConfig.formToken = response.token;
 
                         KR.setFormConfig(formConfig).then(
@@ -312,7 +312,7 @@ define(
 
                 return new Promise((resolve, reject) => {
                     storage.post(
-                        url.build('lyra_embedded/payment/token?lyra_action=get_token&form_key=' + $.mage.cookies.get('form_key'))
+                        url.build('globalpay_embedded/payment/token?globalpay_action=get_token&form_key=' + $.mage.cookies.get('form_key'))
                     ).done(function (response) {
                         if (response.token) {
                             KR.setFormConfig({
@@ -360,7 +360,7 @@ define(
             restoreCart: function () {
                 if (SHOW_ERROR || !PLACE_ORDER) {
                     storage.post(
-                        url.build('lyra_embedded/payment/token?lyra_action=restore_cart&form_key=' + $.mage.cookies.get('form_key'))
+                        url.build('globalpay_embedded/payment/token?globalpay_action=restore_cart&form_key=' + $.mage.cookies.get('form_key'))
                     ).done(function (response) {
                         console.log('Cart restored.');
                     }).fail(function (response) {
@@ -375,10 +375,10 @@ define(
 
                 SHOW_ERROR = true;
 
-                const html = '<div id="lyra_embedded_message" style="margin-bottom: 25px; width: 100%; background: #fae5e5; color: #e02b27; padding: 12px 0px 12px 25px; font-size: 1.3rem;">'
+                const html = '<div id="globalpay_embedded_message" style="margin-bottom: 25px; width: 100%; background: #fae5e5; color: #e02b27; padding: 12px 0px 12px 25px; font-size: 1.3rem;">'
                     + '<span>' + ERROR_MESSAGES[me.getLanguage()]["PSP_999"] + '</span></div>';
 
-                $('#lyra_embedded_message').html(html);
+                $('#globalpay_embedded_message').html(html);
             },
 
             manageError: function (e) {

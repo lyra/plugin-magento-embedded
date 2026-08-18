@@ -7,7 +7,7 @@
  * @license   See COPYING.md for license details.
  */
 
-namespace Lyranetwork\LyraEmbedded\Model\Api\Form;
+namespace Lyranetwork\GlobalpayEmbedded\Model\Api\Form;
 
 /**
  * Utility class for managing parameters checking, internationalization, signature building and more.
@@ -99,18 +99,16 @@ class Api
      * Return the list of currencies recognized by the payment gateway.
      *
      * @param string $whiteLabel
-     * @return array[int][Lyranetwork\LyraEmbedded\Model\Api\Form\Currency]
+     * @return array[int][Lyranetwork\GlobalpayEmbedded\Model\Api\Form\Currency]
      */
     public static function getSupportedCurrencies($whiteLabel = '')
     {
         $currencies = array();
-        if (! empty($whiteLabel) && class_exists('\Lyranetwork\LyraEmbedded\Model\Api\Form\WhiteLabel')) {
-            $currencies = \Lyranetwork\LyraEmbedded\Model\Api\Form\WhiteLabel::getSupportedCurrencies($whiteLabel);
+        if (! empty($whiteLabel) && class_exists('\Lyranetwork\GlobalpayEmbedded\Model\Api\Form\WhiteLabel')) {
+            $currencies = \Lyranetwork\GlobalpayEmbedded\Model\Api\Form\WhiteLabel::getSupportedCurrencies($whiteLabel);
         } else {
             $currencies = array(
-            array('AUD', '036', 2), array('CAD', '124', 2), array('CHF', '756', 2), array('DKK', '208', 2),
-            array('EUR', '978', 2), array('GBP', '826', 2), array('JPY', '392', 0), array('MXN', '484', 2),
-            array('NOK', '578', 2), array('PLN', '985', 2), array('SEK', '752', 2), array('USD', '840', 2)
+            array('COP', '170', 2), array('USD', '840', 2)
             );
         }
 
@@ -127,14 +125,14 @@ class Api
      *
      * @param string $alpha3
      * @param string $whiteLabel
-     * @return \Lyranetwork\LyraEmbedded\Model\Api\Form\Currency|null
+     * @return \Lyranetwork\GlobalpayEmbedded\Model\Api\Form\Currency|null
      */
     public static function findCurrencyByAlphaCode($alpha3, $whiteLabel = '')
     {
         $list = self::getSupportedCurrencies($whiteLabel);
         foreach ($list as $currency) {
             /**
-             * @var \Lyranetwork\LyraEmbedded\Model\Api\Form\Currency $currency
+             * @var \Lyranetwork\GlobalpayEmbedded\Model\Api\Form\Currency $currency
              */
             if ($currency->getAlpha3() === $alpha3) {
                 return $currency;
@@ -149,14 +147,14 @@ class Api
      *
      * @param int $numeric
      * @param string $whiteLabel
-     * @return \Lyranetwork\LyraEmbedded\Model\Api\Form\Currency|null
+     * @return \Lyranetwork\GlobalpayEmbedded\Model\Api\Form\Currency|null
      */
     public static function findCurrencyByNumCode($numeric, $whiteLabel = '')
     {
         $list = self::getSupportedCurrencies($whiteLabel);
         foreach ($list as $currency) {
             /**
-             * @var \Lyranetwork\LyraEmbedded\Model\Api\Form\Currency $currency
+             * @var \Lyranetwork\GlobalpayEmbedded\Model\Api\Form\Currency $currency
              */
             if ($currency->getNum() == $numeric) {
                 return $currency;
@@ -171,14 +169,14 @@ class Api
      *
      * @param string $code
      * @param string $whiteLabel
-     * @return \Lyranetwork\LyraEmbedded\Model\Api\Form\Currency|null
+     * @return \Lyranetwork\GlobalpayEmbedded\Model\Api\Form\Currency|null
      */
     public static function findCurrency($code, $whiteLabel = '')
     {
         $list = self::getSupportedCurrencies($whiteLabel);
         foreach ($list as $currency) {
             /**
-             * @var \Lyranetwork\LyraEmbedded\Model\Api\Form\Currency $currency
+             * @var \Lyranetwork\GlobalpayEmbedded\Model\Api\Form\Currency $currency
              */
             if ($currency->getNum() === $code || $currency->getAlpha3() === $code) {
                 return $currency;
@@ -209,64 +207,15 @@ class Api
      */
     public static function getSupportedCardTypes($whiteLabel = '')
     {
-        if (! empty($whiteLabel) && class_exists('\Lyranetwork\LyraEmbedded\Model\Api\Form\WhiteLabel')) {
-            return \Lyranetwork\LyraEmbedded\Model\Api\Form\WhiteLabel::getSupportedCardTypes($whiteLabel);
+        if (! empty($whiteLabel) && class_exists('\Lyranetwork\GlobalpayEmbedded\Model\Api\Form\WhiteLabel')) {
+            return \Lyranetwork\GlobalpayEmbedded\Model\Api\Form\WhiteLabel::getSupportedCardTypes($whiteLabel);
         }
 
         return array(
-            'CB' => 'CB', 'E-CARTEBLEUE' => 'e-Carte Bleue', 'MAESTRO' => 'Maestro', 'MASTERCARD' => 'Mastercard',
-            'VISA' => 'Visa', 'VISA_ELECTRON' => 'Visa Electron', 'VPAY' => 'V PAY', 'AMEX' => 'American Express',
-            'ACCORD_STORE' => 'Cartes Enseignes Partenaires', 'ACCORD_STORE_SB' => 'Cartes Enseignes Partenaires (sandbox)',
-            'AKULAKU_ID' => 'Akulaku PayLater ID', 'AKULAKU_PH' => 'Akulaku PayLater PH',
-            'ALINEA' => 'Carte myalinea', 'ALINEA_CDX' => 'Carte Cadeau Alinéa', 'ALINEA_CDX_SB' => 'Carte Cadeau Alinéa (sandbox)',
-            'ALINEA_SB' => 'Carte myalinea (sandbox)', 'ALIPAY' => 'Alipay', 'ALIPAY_CN' => 'AlipayCN',
-            'ALIPAY_HK' => 'AlipayHK', 'ALIPAY_PLUS' => 'Alipay+', 'ALLOBEBE_CDX' => 'Carte Cadeau Allobébé',
-            'ALLOBEBE_CDX_SB' => 'Carte Cadeau Allobébé (sandbox)', 'ALMA' => 'Alma en 1 fois', 'ALMA_10X' => 'Alma en 10 fois',
-            'ALMA_12X' => 'Alma en 12 fois', 'ALMA_2X' => 'Alma en 2 fois', 'ALMA_3X' => 'Alma en 3 fois',
-            'ALMA_4X' => 'Alma en 4 fois', 'APETIZ' => 'Apetiz', 'APPLE_PAY' => 'Apple Pay',
-            'AUCHAN' => 'Carte Auchan', 'AUCHAN_SB' => 'Carte Auchan (sandbox)', 'AURORE-MULTI' => 'Cpay Aurore',
-            'BANCONTACT' => 'Bancontact Mistercash', 'BILLEASE' => 'BillEase', 'BIZUM' => 'Bizum', 'BIZZBEE_CDX' => 'Carte Cadeau Bizzbee',
-            'BIZZBEE_CDX_SB' => 'Carte Cadeau Bizzbee (sandbox)', 'BOOST' => 'Boost', 'BOULANGER' => 'Carte b+',
-            'BOULANGER_SB' => 'Carte b+ (sandbox)', 'BPI' => 'BPI', 'BRICE_CDX' => 'Carte Cadeau Brice',
-            'BRICE_CDX_SB' => 'Carte Cadeau Brice (sandbox)', 'BUT' => 'But', 'CABAL' => 'Cabal', 'CARNET' => 'Carnet',
-            'CA_DO_CARTE' => 'CA DO Carte', 'CHQ_DEJ' => 'Chèque Déjeuner',
-            'COFIDIS_3X_BE' => 'Cofidis en 3 fois', 'COFIDIS_3X_FR' => 'Cofidis en 3 fois',
-            'COFIDIS_4X_ES' => 'Cofidis en 4 vencimientos', 'COFIDIS_4X_FR' => 'Cofidis en 4 fois', 'COFIDIS_DFPAY_FR' => 'Cofidis Pay Later',
-            'COFIDIS_LOAN_BE' => 'Cofidis en 6-12-18 fois', 'COFIDIS_LOAN_CB' => 'Cofidis en 5-12 fois',
-            'COFIDIS_LOAN_ES' => 'Cofidis en 6-12-24 vencimientos', 'COFIDIS_LOAN_FR' => 'Amortissable', 'COFIDIS_LOAN_IT' => 'Cofidis Pagodil',
-            'COFIDIS_PAY_FR' => 'Cofidis Pay', 
-            'COM_BARRY_CDX' => 'Carte Cadeau Comtesse du Barry', 'COM_BARRY_CDX_SB' => 'Carte Cadeau Comtesse du Barry (sandbox)',
-            'CONECS' => 'Conecs', 'CONFORAMA' => 'Conforama', 'CORA' => 'Cora', 'CORA_BLANCHE' => 'Cora blanche',
-            'CORA_PREM' => 'Cora Visa Premier', 'CORA_VISA' => 'Cora Visa', 'CVCO' => 'Chèque-Vacances Connect', 'DANA' => 'Dana',
-            'DINERS' => 'Diners', 'DISCOVER' => 'Discover', 'ECCARD' => 'EC Card', 'EDENRED' => 'Ticket Restaurant',
-            'EDENRED_CC' => 'Ticket Cheque Consommation', 'EDENRED_EC' => 'Ticket EcoCheque', 'EDENRED_SC' => 'Ticket Sport & Culture',
-            'EDENRED_TC' => 'Ticket Compliments', 'EDENRED_TR' => 'Ticket Restaurant', 'ELO' => 'Elo',
-            'FLOA_10X' => 'Floa en 10 fois', 'FLOA_3X' => 'Floa en 3 fois', 'FLOA_4X' => 'Floa en 4 fois',
-            'FLOA_PAYLATER' => 'Floa Pay Later', 'FRANFINANCE_3X' => 'Paiement en 3 fois', 'FRANFINANCE_4X' => 'Paiement en 4 fois',
-            'FULLCB3X' => 'Paiement en 3 fois CB', 'FULLCB4X' => 'Paiement en 4 fois CB', 'GCASH' => 'GCash',
-            'GEMO_CDX' => 'Carte Cadeau Gémo', 'GEMO_CDX_SB' => 'Carte Cadeau Gémo (sandbox)', 'GIROPAY' => 'Giropay',
-            'GOOGLEPAY' => 'Google Pay', 'HIPER' => 'Hiper', 'HIPERCARD' => 'Hipercard', 'IDEAL' => 'iDEAL',
-            'ILLICADO' => 'Carte Illicado', 'ILLICADO_SB' => 'Carte Illicado (sandbox)', 'IP_WIRE' => 'Virement SEPA',
-            'IP_WIRE_INST' => 'Virement SEPA Instantané', 'JCB' => 'JCB', 'JOUECLUB_CDX' => 'Carte Cadeau Joué Club',
-            'JOUECLUB_CDX_SB' => 'Carte Cadeau Joué Club (sandbox)', 'JULES_CDX' => 'Carte Cadeau Jules',
-            'JULES_CDX_SB' => 'Carte Cadeau Jules (sandbox)', 'KADEOS_CULTURE' => 'Carte Kadéos Culture',
-            'KADEOS_GIFT' => 'Carte Kadéos Zénith', 'KAKAOPAY' => 'Kakao Pay', 'KREDIVO_ID' => 'Krevido', 'LECLERC' => 'Carte Reglo',
-            'LEROY-MERLIN' => 'Carte Maison Financement', 'LEROY-MERLIN_SB' => 'Carte Maison Financement (sandbox)',
-            'MASTERPASS' => 'MasterPass', 'MAYA' => 'Maya', 'MB_WAY' => 'MB Way', 'MC_CORDOBESA' => 'Mastercard Cordobesa',
-            'MPAY' => 'MPay', 'MULTIBANCO' => 'Multibanco', 'MYBANK' => 'MyBank', 'NARANJA' => 'Naranja',
-            'NORAUTO' => 'Carte Norauto option Financement', 'NORAUTO_SB' => 'Carte Norauto option Financement (sandbox)',
-            'OG_PB' => 'Carte Passion Beauté', 'OG_TEST' => 'Ogloba Test', 'ONEY_10X_12X' => 'Paiement en 10 ou 12 fois Oney', 'ONEY_3X_4X' => 'Paiement en 3 ou 4 fois Oney',
-            'ONEY_ENSEIGNE' => 'Cartes enseignes Oney', 'ONEY_PAYLATER' => 'Pay Later Oney', 'PASS_BEAU_CDX' => 'Carte Cadeau Passion Beauté',
-            'PASS_BEAU_CDX_SB' => 'Carte Cadeau Passion Beauté (sandbox)', 'PAYCONIQ' => 'Payconiq', 'PAYDIREKT' => 'Paydirekt',
-            'PAYPAL' => 'PayPal', 'PAYPAL_BNPL' => 'PayPal Pay Later', 'PAYPAL_BNPL_SB' => 'PayPal Pay Later Sandbox',
-            'PAYPAL_SB' => 'PayPal Sandbox', 'PICWIC' => 'Carte Picwic', 'PICWIC_SB' => 'Carte Picwic (sandbox)',
-            'PIX' => 'Pix', 'POSTFINANCE' => 'PostFinance Card', 'POSTFINANCE_EFIN' => 'PostFinance E-Finance',
-            'PRZELEWY24' => 'Przelewy24', 'RABBIT_LINE_PAY' => 'Rabbit Line Pay', 'S-MONEY' => 'S-money',
-            'SAMSUNG_PAY' => 'Samsung Pay', 'SCT' => 'Virement SEPA',
-            'SDD' => 'SEPA direct debit', 'SODEXO' => 'Pass Restaurant', 'SOFORT_BANKING' => 'Sofort', 'SOROCRED' => 'Sorocred',
-            'TNG' => 'Touch \'n Go eWallet', 'TOSS' => 'Toss', 'TRUEMONEY' => 'TrueMoney Wallet', 'TWINT' => 'Twint',
-            'UPI' => 'UPI', 'VILLAVERDE' => 'Carte Cadeau VillaVerde', 'VILLAVERDE_SB' => 'Carte Cadeau VillaVerde (sandbox)',
-            'WECHAT' => 'WeChat Pay', 'WECHAT_PAY' => 'WeChat Pay'
+            'MAESTRO' => 'Maestro', 'MASTERCARD' => 'Mastercard', 'VISA' => 'Visa', 'VISA_ELECTRON' => 'Visa Electron',
+            'AMEX' => 'American Express', 'ALKOSTO' => 'Alkosto', 'APPLE_PAY' => 'Apple Pay', 'CODENSA' => 'Codensa',
+            'COLSUBSIDIO' => 'Colsubsidio', 'DINERS' => 'Diners', 'EXITO' => 'Exito', 'GOOGLEPAY' => 'Google Pay',
+            'MASTERCARD_DEBIT' => 'Mastercard Débito', 'PSE' => 'PSE', 'SAMSUNG_PAY' => 'Samsung Pay', 'VISA_DEBIT' => 'Visa Débito'
         );
     }
 
@@ -458,14 +407,12 @@ class Api
      */
     public static function getOnlineDocUri($whiteLabel = '')
     {
-        if (! empty($whiteLabel) && class_exists('\Lyranetwork\LyraEmbedded\Model\Api\Form\WhiteLabel')) {
-            return \Lyranetwork\LyraEmbedded\Model\Api\Form\WhiteLabel::getOnlineDocUri($whiteLabel);
+        if (! empty($whiteLabel) && class_exists('\Lyranetwork\GlobalpayEmbedded\Model\Api\Form\WhiteLabel')) {
+            return \Lyranetwork\GlobalpayEmbedded\Model\Api\Form\WhiteLabel::getOnlineDocUri($whiteLabel);
         }
 
         return array(
-            'fr' => 'https://docs.lyra.com/fr/collect/plugins/',
-            'en' => 'https://docs.lyra.com/en/collect/plugins/',
-            'es' => 'https://docs.lyra.com/es-ES/collect/plugins/'
+            'es' => 'https://secure.globalpayredeban.com/doc/es-CO/plugins/'
         );
     }
 
@@ -577,10 +524,10 @@ class Api
      */
     public static function getWhiteLabelProperty($whiteLabel, $property)
     {
-        if (! empty($whiteLabel) && class_exists('\Lyranetwork\LyraEmbedded\Model\Api\Form\WhiteLabel')) {
+        if (! empty($whiteLabel) && class_exists('\Lyranetwork\GlobalpayEmbedded\Model\Api\Form\WhiteLabel')) {
             $method = 'get' . ucfirst($property);
-            if (method_exists('\Lyranetwork\LyraEmbedded\Model\Api\Form\WhiteLabel', $method)) {
-                $values = \Lyranetwork\LyraEmbedded\Model\Api\Form\WhiteLabel::$method();
+            if (method_exists('\Lyranetwork\GlobalpayEmbedded\Model\Api\Form\WhiteLabel', $method)) {
+                $values = \Lyranetwork\GlobalpayEmbedded\Model\Api\Form\WhiteLabel::$method();
                 if (is_array($values) && array_key_exists($whiteLabel, $values)) {
                     return $values[$whiteLabel];
                 }
@@ -603,10 +550,10 @@ class Api
     public static function getWhiteLabelUrl($whiteLabel, $type)
     {
         $urls = array(
-            'gatewayUrl' => 'https://secure.lyra.com/vads-payment/',
-            'restUrl' => 'https://api.lyra.com/api-payment/',
-            'staticUrl' => 'https://static.lyra.com/static/',
-            'logoUrl' => 'https://secure.lyra.com/static/latest/images/type-carte/'
+            'gatewayUrl' => 'https://secure.globalpayredeban.com/vads-payment/',
+            'restUrl' => 'https://api.globalpayredeban.com/api-payment/',
+            'staticUrl' => 'https://static.globalpayredeban.com/static/',
+            'logoUrl' => 'https://static.globalpayredeban.com/static/latest/images/type-carte/'
         );
 
         $url = self::getWhiteLabelProperty($whiteLabel, $type);

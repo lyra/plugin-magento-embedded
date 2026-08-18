@@ -2,7 +2,7 @@
 <!--
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -15,11 +15,11 @@
 
     <body>
         <referenceContainer name="head.additional">
-            <block class="Lyranetwork\LyraEmbedded\Block\Payment\Head" name="lyra_embedded_head" template="Lyranetwork_LyraEmbedded::payment/head.phtml" />
+            <block class="Lyranetwork\GlobalpayEmbedded\Block\Payment\Head" name="globalpay_embedded_head" template="Lyranetwork_GlobalpayEmbedded::payment/head.phtml" />
         </referenceContainer>
 
         <referenceContainer name="content">
-            <block class="Lyranetwork\LyraEmbedded\Block\Customer\Wallet" name="lyra_embedded_wallet_renderer" cacheable="false" template="Lyranetwork_LyraEmbedded::customer/payment-means.phtml" />
+            <block class="Lyranetwork\GlobalpayEmbedded\Block\Customer\Wallet" name="globalpay_embedded_wallet_renderer" cacheable="false" template="Lyranetwork_GlobalpayEmbedded::customer/payment-means.phtml" />
         </referenceContainer>
     </body>
 </page>

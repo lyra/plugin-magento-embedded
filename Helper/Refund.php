@@ -2,28 +2,28 @@
 
 /**
  * Copyright © Lyra Network and contributors.
- * This file is part of Lyra plugin for Magento. See COPYING.md for license details.
+ * This file is part of Globalpay plugin for Magento. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @author    Geoffrey Crofte, Alsacréations (https://www.alsacreations.fr/)
  * @copyright Lyra Network and contributors
  * @license   http://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU General Public License (GPL v2)
  */
-namespace Lyranetwork\LyraEmbedded\Helper;
+namespace Lyranetwork\GlobalpayEmbedded\Helper;
 
-use Lyranetwork\LyraEmbedded\Model\Api\Form\Api as LyraApi;
-use Lyranetwork\LyraEmbedded\Helper\Rest as RestHelper;
-use Lyranetwork\LyraEmbedded\Model\Api\Refund\WsException;
+use Lyranetwork\GlobalpayEmbedded\Model\Api\Form\Api as GlobalpayApi;
+use Lyranetwork\GlobalpayEmbedded\Helper\Rest as RestHelper;
+use Lyranetwork\GlobalpayEmbedded\Model\Api\Refund\WsException;
 
-class Refund implements \Lyranetwork\LyraEmbedded\Model\Api\Refund\Processor
+class Refund implements \Lyranetwork\GlobalpayEmbedded\Model\Api\Refund\Processor
 {
     /**
-     * @var \Lyranetwork\LyraEmbedded\Helper\Data
+     * @var \Lyranetwork\GlobalpayEmbedded\Helper\Data
      */
     protected $dataHelper;
 
     /**
-     * @var \Lyranetwork\LyraEmbedded\Helper\Payment
+     * @var \Lyranetwork\GlobalpayEmbedded\Helper\Payment
      */
     protected $paymentHelper;
 
@@ -43,14 +43,14 @@ class Refund implements \Lyranetwork\LyraEmbedded\Model\Api\Refund\Processor
     protected $collectionFactory;
 
     /**
-     * @param \Lyranetwork\LyraEmbedded\Helper\Data $dataHelper
-     * @param \Lyranetwork\LyraEmbedded\Helper\Payment $paymentHelper
+     * @param \Lyranetwork\GlobalpayEmbedded\Helper\Data $dataHelper
+     * @param \Lyranetwork\GlobalpayEmbedded\Helper\Payment $paymentHelper
      * @param \Magento\Sales\Model\ResourceModel\Order\Payment\Transaction\CollectionFactory $collectionFactory
      * @param \Magento\Framework\Message\ManagerInterface $messageManager
      */
     public function __construct(
-        \Lyranetwork\LyraEmbedded\Helper\Data $dataHelper,
-        \Lyranetwork\LyraEmbedded\Helper\Payment $paymentHelper,
+        \Lyranetwork\GlobalpayEmbedded\Helper\Data $dataHelper,
+        \Lyranetwork\GlobalpayEmbedded\Helper\Payment $paymentHelper,
         \Magento\Sales\Model\ResourceModel\Order\Payment\Transaction\CollectionFactory $collectionFactory,
         \Magento\Framework\Message\ManagerInterface $messageManager
     ) {
@@ -109,7 +109,7 @@ class Refund implements \Lyranetwork\LyraEmbedded\Model\Api\Refund\Processor
         } elseif ($operationType == 'cancel') { // Cancellation.
             $order->cancel();
         } elseif ($operationType == 'frac_update') { // Split payment.
-            $currency = LyraApi::findCurrencyByAlphaCode($order->getOrderCurrencyCode());
+            $currency = GlobalpayApi::findCurrencyByAlphaCode($order->getOrderCurrencyCode());
 
             $transRefundAmount = 0;
             $transRefundedAmount = 0;
@@ -156,16 +156,16 @@ class Refund implements \Lyranetwork\LyraEmbedded\Model\Api\Refund\Processor
                             $this->paymentHelper->createRefundTransaction($this->payment, $refundResult);
                         } else {
                             // The amount of refund requested doesn't correspond to any refund transaction in merchant BO.
-                            throw new \Exception(__('The requested refund amount does not correspond to any refund transaction in the Lyra Expert Back Office.'));
+                            throw new \Exception(__('The requested refund amount does not correspond to any refund transaction in the GlobalPay Back Office.'));
                         }
                     }
                 } else {
                     // All transactions are created in Magento, it's just the order info that is not up to date, the merchant should do an offline refund just like a normal refund.
-                    throw new \Exception(__('Refund of split payment is already done in Lyra Expert Back Office. Please, consider making an offline refund in Magento.'));
+                    throw new \Exception(__('Refund of split payment is already done in GlobalPay Back Office. Please, consider making an offline refund in Magento.'));
                 }
             } else {
                 // Order already up to date, it's a new request of refund.
-                throw new \Exception(sprintf(__('Refund of split payment is not supported. Please, consider making necessary changes in %1$s Back Office.'), 'Lyra Expert'));
+                throw new \Exception(sprintf(__('Refund of split payment is not supported. Please, consider making necessary changes in %1$s Back Office.'), 'GlobalPay'));
             }
         }
     }

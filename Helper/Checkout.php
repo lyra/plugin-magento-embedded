@@ -1,21 +1,21 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
 
-namespace Lyranetwork\LyraEmbedded\Helper;
+namespace Lyranetwork\GlobalpayEmbedded\Helper;
 
-use Lyranetwork\LyraEmbedded\Model\Api\Form\Api as LyraApi;
+use Lyranetwork\GlobalpayEmbedded\Model\Api\Form\Api as GlobalpayApi;
 
 use Magento\Framework\Exception\NoSuchEntityException;
 
 /**
- * Helper responsible for building checkout-related payloads sent to Lyra API.
+ * Helper responsible for building checkout-related payloads sent to Globalpay API.
  */
 class Checkout
 {
@@ -29,7 +29,7 @@ class Checkout
     /**
      * Module data helper (configuration and logging).
      *
-     * @var \Lyranetwork\LyraEmbedded\Helper\Data
+     * @var \Lyranetwork\GlobalpayEmbedded\Helper\Data
      */
     protected $dataHelper;
 
@@ -42,12 +42,12 @@ class Checkout
 
     /**
      * @param \Magento\Catalog\Model\CategoryRepository $categoryRepository Category repository
-     * @param \Lyranetwork\LyraEmbedded\Helper\Data $dataHelper Data helper
+     * @param \Lyranetwork\GlobalpayEmbedded\Helper\Data $dataHelper Data helper
      * @param \Magento\Shipping\Model\Config $shippingConfig Shipping config
      */
     public function __construct(
         \Magento\Catalog\Model\CategoryRepository $categoryRepository,
-        \Lyranetwork\LyraEmbedded\Helper\Data $dataHelper,
+        \Lyranetwork\GlobalpayEmbedded\Helper\Data $dataHelper,
         \Magento\Shipping\Model\Config $shippingConfig
     ) {
         $this->categoryRepository = $categoryRepository;
@@ -56,10 +56,10 @@ class Checkout
     }
 
     /**
-     * Populate REST payload with cart (order) details expected by Lyra API.
+     * Populate REST payload with cart (order) details expected by Globalpay API.
      *
      * @param \Magento\Sales\Api\Data\OrderInterface|\Magento\Sales\Model\Order $order
-     * @param array $data Reference to Lyra REST API payload to enrich
+     * @param array $data Reference to Globalpay REST API payload to enrich
      * @return void
      */
     public function setCartData($order, &$data)
@@ -67,7 +67,7 @@ class Checkout
         $notAllowed = '#[^A-Z0-9ÁÀÂÄÉÈÊËÍÌÎÏÓÒÔÖÚÙÛÜÇ ]#ui';
 
         // Used currency.
-        $currency = LyraApi::findCurrencyByAlphaCode($data['currency']);
+        $currency = GlobalpayApi::findCurrencyByAlphaCode($data['currency']);
 
         $subtotal = 0;
 

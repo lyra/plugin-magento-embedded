@@ -1,22 +1,22 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
 
-namespace Lyranetwork\LyraEmbedded\Controller\Payment;
+namespace Lyranetwork\GlobalpayEmbedded\Controller\Payment;
 
-use Lyranetwork\LyraEmbedded\Helper\Rest as RestHelper;
-use Lyranetwork\LyraEmbedded\Helper\Data as DataHelper;
-use Lyranetwork\LyraEmbedded\Helper\Payment as PaymentHelper;
-use Lyranetwork\LyraEmbedded\Model\Api\Form\Api as LyraApi;
-use Lyranetwork\LyraEmbedded\Controller\Processor\ResponseProcessor;
+use Lyranetwork\GlobalpayEmbedded\Helper\Rest as RestHelper;
+use Lyranetwork\GlobalpayEmbedded\Helper\Data as DataHelper;
+use Lyranetwork\GlobalpayEmbedded\Helper\Payment as PaymentHelper;
+use Lyranetwork\GlobalpayEmbedded\Model\Api\Form\Api as GlobalpayApi;
+use Lyranetwork\GlobalpayEmbedded\Controller\Processor\ResponseProcessor;
 
-use Lyranetwork\LyraEmbedded\Model\ResponseException;
+use Lyranetwork\GlobalpayEmbedded\Model\ResponseException;
 use Magento\Framework\App\Action\Action;
 
 /**
@@ -138,7 +138,7 @@ class Response extends Action
 
         if (! $this->restHelper->checkResponseHash($params, $this->dataHelper->getReturnKey())) { // Check the authenticity of the request.
             throw new ResponseException(
-                "{$this->dataHelper->getIpAddress()} tries to access lyra_embedded/payment/response page without valid signature with parameters: " . json_encode($params)
+                "{$this->dataHelper->getIpAddress()} tries to access globalpay_embedded/payment/response page without valid signature with parameters: " . json_encode($params)
             );
         }
 

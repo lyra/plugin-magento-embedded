@@ -1,7 +1,7 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of Lyra Collect plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of GlobalPay plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -9,10 +9,10 @@
  */
 
 /**
- * Registers the Lyranetwork_LyraEmbedded module in Magento 2.
+ * Registers the Lyranetwork_GlobalpayEmbedded module in Magento 2.
  */
 \Magento\Framework\Component\ComponentRegistrar::register(
     \Magento\Framework\Component\ComponentRegistrar::MODULE,
-    'Lyranetwork_LyraEmbedded',
+    'Lyranetwork_GlobalpayEmbedded',
     __DIR__
 );
