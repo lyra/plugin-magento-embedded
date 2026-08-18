@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="BackgroundAgentGlobalSettings">
+    <option name="selectedModelId" value="auto" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="74202568-0e89-44b5-8b17-8ef0b48358b3" name="Changes" comment="Update release version." />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ComposerSettings" notifyAboutMissingVendor="false" synchronizationState="SYNCHRONIZE">
+    <pharConfigPath>$PROJECT_DIR$/composer.json</pharConfigPath>
+    <execution>
+      <execution />
+    </execution>
+  </component>
+  <component name="CopilotPersistence">
+    <persistenceIdMap>
+      <entry key="_D:/Developpement/workspaces/plugin/plugin-magento-embedded" value="3BQjmiWDrH4R5cOf9vwN68Pq113" />
+    </persistenceIdMap>
+  </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="76" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="PHP File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="develop" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitLabMergeRequestFiltersHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPENED&quot;,
+    &quot;assignee&quot;: {
+      &quot;type&quot;: &quot;org.jetbrains.plugins.gitlab.mergerequest.ui.filters.GitLabMergeRequestsFiltersValue.MergeRequestsMemberFilterValue.MergeRequestsAssigneeFilterValue&quot;,
+      &quot;username&quot;: &quot;nathan.dias&quot;,
+      &quot;fullname&quot;: &quot;Nathan Dias&quot;
+    }
+  }
+}</component>
+  <component name="GitLabMergeRequestsSettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;first&quot;: &quot;https://git.lbg.office.fr.lyra/plugins/plugin-magento-embedded.git&quot;,
+    &quot;second&quot;: &quot;48a02608-eb6b-40b6-b177-1908de0f4702&quot;
+  }
+}</component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0779486656437505" />
+      <entry key="MS500" value="2.237307577378713" />
+      <entry key="S2" value="5.033909261543125" />
+      <entry key="S5" value="8.116222494546424" />
+      <entry key="S10" value="11.973539505445295" />
+      <entry key="S30" value="19.081025489434886" />
+      <entry key="S60" value="22.996382994712427" />
+      <entry key="M2" value="25.916914285650027" />
+      <entry key="M5" value="28.188450170070798" />
+      <entry key="M10" value="29.064116653187657" />
+      <entry key="M15" value="29.45640055420289" />
+      <entry key="M30" value="32.02409940111503" />
+      <entry key="H1" value="42.64115571608721" />
+      <entry key="H2" value="66.26481118860866" />
+      <entry key="H4" value="110.70062200841599" />
+      <entry key="D1" value="240.39063585568587" />
+      <entry key="W1" value="285.40047360748764" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="2.261455827995387E-251" />
+      <entry key="S30" value="2.827893638515168E-84" />
+      <entry key="S60" value="1.683797102188124E-42" />
+      <entry key="M2" value="1.380130802446735E-21" />
+      <entry key="M5" value="7.720332323196182E-9" />
+      <entry key="M10" value="1.8115098637705787E-4" />
+      <entry key="M15" value="0.005417523820775997" />
+      <entry key="M30" value="0.17269338254857852" />
+      <entry key="H1" value="1.1808496282639613" />
+      <entry key="H2" value="5.410814547298715" />
+      <entry key="H4" value="18.396779523358934" />
+      <entry key="D1" value="66.9452746003065" />
+      <entry key="W1" value="85.40903801336682" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.9938557085700905" />
+      <entry key="MS500" value="2.171091895451011" />
+      <entry key="S2" value="4.998178516870704" />
+      <entry key="S5" value="8.092527686030563" />
+      <entry key="S10" value="11.95656244502996" />
+      <entry key="S30" value="19.07287436621188" />
+      <entry key="S60" value="22.991756597980196" />
+      <entry key="M2" value="25.91441768634691" />
+      <entry key="M5" value="28.187398150046654" />
+      <entry key="M10" value="29.063759332629495" />
+      <entry key="M15" value="29.461416377512116" />
+      <entry key="M30" value="32.19606580563624" />
+      <entry key="H1" value="43.82040381628865" />
+      <entry key="H2" value="71.67314816016157" />
+      <entry key="H4" value="129.09418121333073" />
+      <entry key="D1" value="307.33428183094577" />
+      <entry key="W1" value="370.8092224025607" />
+    </decayedShown>
+  </component>
+  <component name="PhpWorkspaceProjectConfiguration" interpreter_name="$PROJECT_DIR$/../../../../laragon/bin/php/php-8.3.26-Win32-vs16-x64/php.exe" />
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2
+}</component>
+  <component name="ProjectId" id="3BQjmiWDrH4R5cOf9vwN68Pq113" />
+  <component name="ProjectLevelVcsManager">
+    <OptionsSetting value="false" id="Update" />
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Notification.DisplayName-DoNotAsk-Hunspell": "Hunspell dictionary failed to load",
+    "Notification.DoNotAsk-Hunspell": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "copilot.chat.legacySessionMetadata.migrated": "true",
+    "git-widget-placeholder": "v1.0.0",
+    "git.auto.fetch.suggestion.counter": "3",
+    "grid.search.filter.rows": "true",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "D:/Developpement/workspaces/plugin/plugin-magento-embedded/Controller",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "run.code.analysis.last.selected.profile": "pProject Default",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
+  },
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "mysql"
+    ]
+  }
+}]]></component>
+  <component name="Push.Settings">
+    <force-push-targets>
+      <force-push-target remote-path="origin" branch="feature/PLUGINS-5028-embedded-form-integration-on-payment-page" />
+    </force-push-targets>
+  </component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Developpement\workspaces\plugin\plugin-magento-embedded\Controller" />
+      <recent name="D:\Developpement\workspaces\plugin\plugin-magento-embedded\view\frontend\templates\payment" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-PS-262.9437.196" />
+        <option value="bundled-php-predefined-a98d8de5180a-9522f28f0b20-com.jetbrains.php.sharedIndexes-PS-262.9437.196" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="74202568-0e89-44b5-8b17-8ef0b48358b3" name="Changes" comment="" />
+      <created>1774428348700</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1774428348700</updated>
+      <workItem from="1774428349879" duration="9843000" />
+      <workItem from="1774600631898" duration="5365000" />
+      <workItem from="1774856499769" duration="1203000" />
+      <workItem from="1775029097897" duration="18258000" />
+      <workItem from="1775223019545" duration="1012000" />
+      <workItem from="1775547891344" duration="8678000" />
+      <workItem from="1775633668332" duration="2300000" />
+      <workItem from="1775636110752" duration="12908000" />
+      <workItem from="1775660098347" duration="2497000" />
+      <workItem from="1775719962206" duration="16599000" />
+      <workItem from="1775748564857" duration="2109000" />
+      <workItem from="1775808097504" duration="2241000" />
+      <workItem from="1776412176034" duration="11912000" />
+      <workItem from="1777533601516" duration="24000" />
+      <workItem from="1777537723708" duration="766000" />
+      <workItem from="1777539419527" duration="934000" />
+      <workItem from="1778139633443" duration="583000" />
+      <workItem from="1779266072494" duration="497000" />
+      <workItem from="1779266657666" duration="14418000" />
+      <workItem from="1779348706736" duration="15652000" />
+      <workItem from="1779780640351" duration="1401000" />
+      <workItem from="1779867269170" duration="6642000" />
+      <workItem from="1779953783643" duration="3128000" />
+      <workItem from="1780039263663" duration="598000" />
+      <workItem from="1780299129737" duration="645000" />
+      <workItem from="1780317472415" duration="363000" />
+      <workItem from="1780384421627" duration="3760000" />
+      <workItem from="1780558203785" duration="599000" />
+      <workItem from="1780667081566" duration="2754000" />
+      <workItem from="1780903813621" duration="566000" />
+      <workItem from="1780920701921" duration="909000" />
+      <workItem from="1781163514245" duration="44000" />
+      <workItem from="1781790426537" duration="349000" />
+      <workItem from="1781790869650" duration="140000" />
+      <workItem from="1781791040845" duration="1133000" />
+      <workItem from="1781856798289" duration="5357000" />
+      <workItem from="1782718632262" duration="1203000" />
+      <workItem from="1782743919178" duration="599000" />
+      <workItem from="1782823885830" duration="116000" />
+      <workItem from="1782999074001" duration="312000" />
+      <workItem from="1784100771566" duration="1027000" />
+      <workItem from="1787039302734" duration="4462000" />
+    </task>
+    <task id="LOCAL-00001" summary="Initial commit.">
+      <option name="closed" value="true" />
+      <created>1774428826709</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1774428826709</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Remove payment method title configuration field.&#10;&#10;@PLUGINS-5027">
+      <option name="closed" value="true" />
+      <created>1775032072354</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1775032072354</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Add smartform elements on the checkout page.&#10;&#10;@PLUGINS-5028">
+      <option name="closed" value="true" />
+      <created>1775049806058</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1775049806058</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Add preview img url and add epsilon endpoint to default data.&#10;&#10;@PLUGINS-5027">
+      <option name="closed" value="true" />
+      <created>1775051120681</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1775051120681</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Add token endpoint to all actions.&#10;&#10;@PLUGINS-5028">
+      <option name="closed" value="true" />
+      <created>1775633874799</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1775633874799</updated>
+    </task>
+    <task id="LOCAL-00006" summary="Fix models input name and fix contrib function.&#10;&#10;@PLUGINS-5027">
+      <option name="closed" value="true" />
+      <created>1775635331123</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1775635331123</updated>
+    </task>
+    <task id="LOCAL-00007" summary="Working payment with final form token.&#10;&#10;@PLUGINS-5028">
+      <option name="closed" value="true" />
+      <created>1775658615509</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1775658615509</updated>
+    </task>
+    <task id="LOCAL-00008" summary="Some refactoring and format fixes.&#10;&#10;@PLUGINS-5028">
+      <option name="closed" value="true" />
+      <created>1775660779981</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1775660779981</updated>
+    </task>
+    <task id="LOCAL-00009" summary="Add PHPDOC.&#10;&#10;@PLUGINS-5028">
+      <option name="closed" value="true" />
+      <created>1775662953572</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1775662953572</updated>
+    </task>
+    <task id="LOCAL-00010" summary="Fix after rebase and payment with other payment methods.&#10;&#10;@PLUGINS-5028">
+      <option name="closed" value="true" />
+      <created>1775737412226</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1775737412226</updated>
+    </task>
+    <task id="LOCAL-00011" summary="Add parameter and return types.&#10;&#10;@PLUGINS-5028">
+      <option name="closed" value="true" />
+      <created>1775738404666</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1775738404666</updated>
+    </task>
+    <task id="LOCAL-00012" summary="Fix error messages display.&#10;&#10;@PLUGINS-5028">
+      <option name="closed" value="true" />
+      <created>1775742016739</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1775742016739</updated>
+    </task>
+    <task id="LOCAL-00013" summary="Shop return. &#10;&#10;@PLUGINS-5029">
+      <option name="closed" value="true" />
+      <created>1779269918845</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1779269918845</updated>
+    </task>
+    <task id="LOCAL-00014" summary="Fix problems with redirection after payment.&#10;&#10;@PLUGINS-5029">
+      <option name="closed" value="true" />
+      <created>1779283884122</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1779283884122</updated>
+    </task>
+    <task id="LOCAL-00015" summary="Add IPNs support.&#10;&#10;@PLUGINS-5029">
+      <option name="closed" value="true" />
+      <created>1779373332532</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1779373332532</updated>
+    </task>
+    <task id="LOCAL-00016" summary="Refactor using paymentResult on notify processor.&#10;&#10;@PLUGINS-5029">
+      <option name="closed" value="true" />
+      <created>1779883787659</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1779883787659</updated>
+    </task>
+    <task id="LOCAL-00017" summary="Refactor using paymentResult on response processor and Payment functions.&#10;&#10;@PLUGINS-5029">
+      <option name="closed" value="true" />
+      <created>1779891267123</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1779891267123</updated>
+    </task>
+    <task id="LOCAL-00018" summary="Remove span tags.&#10;&#10;@PLUGINS-5029">
+      <option name="closed" value="true" />
+      <created>1779892125545</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1779892125545</updated>
+    </task>
+    <task id="LOCAL-00019" summary="Remove TODO.&#10;&#10;@PLUGINS-5029">
+      <option name="closed" value="true" />
+      <created>1779892229375</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1779892229375</updated>
+    </task>
+    <task id="LOCAL-00020" summary="Fix accepted status.&#10;&#10;@PLUGINS-5029">
+      <option name="closed" value="true" />
+      <created>1780667663261</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1780667663261</updated>
+    </task>
+    <task id="LOCAL-00021" summary="Fix to validate order state.&#10;&#10;@PLUGINS-5029">
+      <option name="closed" value="true" />
+      <created>1781858897358</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1781858897358</updated>
+    </task>
+    <task id="LOCAL-00022" summary="Update release version.">
+      <option name="closed" value="true" />
+      <created>1787040470695</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1787040470695</updated>
+    </task>
+    <option name="localTasksCounter" value="23" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="develop" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Initial commit." />
+    <MESSAGE value="Remove payment method title configuration field.&#10;&#10;@PLUGINS-5027" />
+    <MESSAGE value="Add smartform elements on the checkout page.&#10;&#10;@PLUGINS-5028" />
+    <MESSAGE value="Add preview img url and add epsilon endpoint to default data.&#10;&#10;@PLUGINS-5027" />
+    <MESSAGE value="Add token endpoint to all actions.&#10;&#10;@PLUGINS-5028" />
+    <MESSAGE value="Fix models input name and fix contrib function.&#10;&#10;@PLUGINS-5027" />
+    <MESSAGE value="Working payment with final form token.&#10;&#10;@PLUGINS-5028" />
+    <MESSAGE value="Some refactoring and format fixes.&#10;&#10;@PLUGINS-5028" />
+    <MESSAGE value="Add PHPDOC.&#10;&#10;@PLUGINS-5028" />
+    <MESSAGE value="Fix after rebase and payment with other payment methods.&#10;&#10;@PLUGINS-5028" />
+    <MESSAGE value="Add parameter and return types.&#10;&#10;@PLUGINS-5028" />
+    <MESSAGE value="Fix error messages display.&#10;&#10;@PLUGINS-5028" />
+    <MESSAGE value="Shop return. &#10;&#10;@PLUGINS-5029" />
+    <MESSAGE value="Fix problems with redirection after payment.&#10;&#10;@PLUGINS-5029" />
+    <MESSAGE value="Add IPNs support.&#10;&#10;@PLUGINS-5029" />
+    <MESSAGE value="Refactor using paymentResult on notify processor.&#10;&#10;@PLUGINS-5029" />
+    <MESSAGE value="Refactor using paymentResult on response processor and Payment functions.&#10;&#10;@PLUGINS-5029" />
+    <MESSAGE value="Remove span tags.&#10;&#10;@PLUGINS-5029" />
+    <MESSAGE value="Remove TODO.&#10;&#10;@PLUGINS-5029" />
+    <MESSAGE value="Fix accepted status.&#10;&#10;@PLUGINS-5029" />
+    <MESSAGE value="Fix to validate order state.&#10;&#10;@PLUGINS-5029" />
+    <MESSAGE value="Update release version." />
+    <option name="LAST_COMMIT_MESSAGE" value="Update release version." />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+</project>
