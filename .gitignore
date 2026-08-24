@@ -1,0 +1,8 @@
+**/local.properties
+.project
+.buildpath
+/.settings/
+/archives/
+/build/
+.idea/
+.github/
