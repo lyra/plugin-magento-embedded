@@ -1,0 +1,18 @@
+<?php
+/**
+ * Copyright © Lyra Network.
+ * This file is part of Payty plugin for Magento 2. See COPYING.md for license details.
+ *
+ * @author    Lyra Network (https://www.lyra.com/)
+ * @copyright Lyra Network
+ * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
+ */
+
+/**
+ * Registers the Lyranetwork_PaytyEmbedded module in Magento 2.
+ */
+\Magento\Framework\Component\ComponentRegistrar::register(
+    \Magento\Framework\Component\ComponentRegistrar::MODULE,
+    'Lyranetwork_PaytyEmbedded',
+    __DIR__
+);

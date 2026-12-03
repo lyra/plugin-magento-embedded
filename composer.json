@@ -1,0 +1,19 @@
+{
+	"name" : "lyranetwork/plugin-magento-embedded",
+	"description" : "Lyra Network embedded payment module for Magento 2",
+	"type" : "magento2-module",
+	"version" : "1.0.1",
+	"license" : "OSL-3.0",
+	"require" : {
+		"php" : ">=7.1",
+		"magento/framework" : "*"
+	},
+	"autoload" : {
+		"files" : [
+			"registration.php"
+		],
+		"psr-4" : {
+			"Lyranetwork\\PaytyEmbedded\\" : ""
+		}
+	}
+}

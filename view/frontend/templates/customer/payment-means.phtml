@@ -1,0 +1,61 @@
+<?php
+/**
+ * Copyright © Lyra Network.
+ * This file is part of Payty plugin for Magento 2. See COPYING.md for license details.
+ *
+ * @author    Lyra Network (https://www.lyra.com/)
+ * @copyright Lyra Network
+ * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
+ */
+
+$accountToken = $block->getAccountToken();
+
+if ($accountToken):
+    $formConfig = $block->getFormConfig();
+    $removeEmptyMessage = empty($block->getPaymentTokens());
+?>
+    <div id="payty_embedded_wallet_form" class="payty-embedded-form-block">
+        <div class="kr-smart-form" kr-grid kr-form-token="<?= $block->escapeHtmlAttr($accountToken) ?>"></div>
+    </div>
+
+    <?php if ($formConfig || $removeEmptyMessage): ?>
+    <script>
+        (function () {
+            function configureWallet(KR) {
+            <?php if ($removeEmptyMessage): ?>
+                document.querySelectorAll('.message.info.empty').forEach(function (message) {
+                    message.remove();
+                });
+            <?php endif; ?>
+
+            <?php if ($formConfig): ?>
+                if (KR) {
+                    const formConfig = '<?= json_encode($formConfig) ?>';
+                    KR.setFormConfig(JSON.parse(formConfig));
+                } else {
+                    console.error('Payty payment client is not available.');
+                }
+            <?php endif; ?>
+            }
+
+            function onReady(KR) {
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', function () {
+                        configureWallet(KR);
+                    });
+                } else {
+                    configureWallet(KR);
+                }
+            }
+
+            // Hyvä themes do not ship RequireJS: fall back to the global KR object.
+            if (typeof require === 'function' && typeof define === 'function' && define.amd) {
+                require(['krypton'], onReady);
+            } else {
+                onReady(window.KR);
+            }
+        })();
+    </script>
+    <?php if (isset($hyvaCsp)) { $hyvaCsp->registerInlineScript(); } ?>
+    <?php endif; ?>
+<?php endif ?>
