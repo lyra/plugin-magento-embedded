@@ -92,11 +92,11 @@ class Response extends Action
         try {
             $params = $this->getRequest()->getParams();
             $data = $this->prepareResponse($params);
-
             $answer = $this->restHelper->getProperty($data, 'answer');
-            $transaction = RestHelper::getTransaction($answer);
 
             if (isset($data['fromAccount'])) {
+                $transaction = isset($answer['transactions']) ? $answer['transactions'][0] : $answer;
+
                 return $this->redirectToAccount($transaction);
             }
 

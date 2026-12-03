@@ -214,8 +214,9 @@ class Api
         return array(
             'MAESTRO' => 'Maestro', 'MASTERCARD' => 'Mastercard', 'VISA' => 'Visa', 'VISA_ELECTRON' => 'Visa Electron',
             'AMEX' => 'American Express', 'ALKOSTO' => 'Alkosto', 'APPLE_PAY' => 'Apple Pay', 'CODENSA' => 'Codensa',
-            'COLSUBSIDIO' => 'Colsubsidio', 'DINERS' => 'Diners', 'EXITO' => 'Exito', 'GOOGLEPAY' => 'Google Pay',
-            'MASTERCARD_DEBIT' => 'Mastercard Débito', 'PSE' => 'PSE', 'SAMSUNG_PAY' => 'Samsung Pay', 'VISA_DEBIT' => 'Visa Débito'
+            'COLSUBSIDIO' => 'Colsubsidio', 'DINERS' => 'Diners', 'ENTRECUENTAS' => 'Entre Cuentas',
+            'EXITO' => 'Exito', 'GOOGLEPAY' => 'Google Pay', 'MASTERCARD_DEBIT' => 'Mastercard Débito',
+            'PSE' => 'PSE', 'PUNTOS_COLOMBIA' => 'Puntos Colombia', 'SAMSUNG_PAY' => 'Samsung Pay', 'VISA_DEBIT' => 'Visa Débito'
         );
     }
 

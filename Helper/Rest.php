@@ -74,6 +74,12 @@ class Rest extends \Magento\Framework\App\Helper\AbstractHelper
     {
         $supportedSignAlgos = array('sha256_hmac');
 
+        if (trim($key) === '') {
+            $this->dataHelper->log('Missing signature key for response hash validation.', \Psr\Log\LogLevel::ERROR);
+
+            return false;
+        }
+
         // Check if the hash algorithm is supported.
         if (! in_array($data['kr-hash-algorithm'], $supportedSignAlgos)) {
             $this->dataHelper->log('Hash algorithm is not supported: ' . $data['kr-hash-algorithm'], \Psr\Log\LogLevel::ERROR);
@@ -87,7 +93,7 @@ class Rest extends \Magento\Framework\App\Helper\AbstractHelper
         $hash = hash_hmac('sha256', $krAnswer, $key);
 
         // Return true if calculated hash and sent hash are the same.
-        return ($hash === $data['kr-hash']);
+        return hash_equals($hash, (string) $data['kr-hash']);
     }
 
     /**
