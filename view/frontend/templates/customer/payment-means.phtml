@@ -11,21 +11,51 @@
 $accountToken = $block->getAccountToken();
 
 if ($accountToken):
+    $formConfig = $block->getFormConfig();
+    $removeEmptyMessage = empty($block->getPaymentTokens());
 ?>
     <div id="lyra_embedded_wallet_form" class="lyra-embedded-form-block">
-        <div class="kr-smart-form" kr-grid kr-form-token="<?= $accountToken ?>"></div>
+        <div class="kr-smart-form" kr-grid kr-form-token="<?= $block->escapeHtmlAttr($accountToken) ?>"></div>
     </div>
 
+    <?php if ($formConfig || $removeEmptyMessage): ?>
     <script>
-        require(['krypton', 'jquery'], function(KR, $) {
-            $(document).ready(function() {
-                <?php if ( empty($block->getPaymentTokens()) ): ?>
-                    $('.message.info.empty').remove();
-                <?php endif; ?>
+        (function () {
+            function configureWallet(KR) {
+            <?php if ($removeEmptyMessage): ?>
+                document.querySelectorAll('.message.info.empty').forEach(function (message) {
+                    message.remove();
+                });
+            <?php endif; ?>
 
-                const formConfig = '<?= json_encode($block->getFormConfig()) ?>';
-                KR.setFormConfig(JSON.parse(formConfig));
-            });
-        })
+            <?php if ($formConfig): ?>
+                if (KR) {
+                    const formConfig = '<?= json_encode($formConfig) ?>';
+                    KR.setFormConfig(JSON.parse(formConfig));
+                } else {
+                    console.error('Lyra payment client is not available.');
+                }
+            <?php endif; ?>
+            }
+
+            function onReady(KR) {
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', function () {
+                        configureWallet(KR);
+                    });
+                } else {
+                    configureWallet(KR);
+                }
+            }
+
+            // Hyvä themes do not ship RequireJS: fall back to the global KR object.
+            if (typeof require === 'function' && typeof define === 'function' && define.amd) {
+                require(['krypton'], onReady);
+            } else {
+                onReady(window.KR);
+            }
+        })();
     </script>
+    <?php if (isset($hyvaCsp)) { $hyvaCsp->registerInlineScript(); } ?>
+    <?php endif; ?>
 <?php endif ?>
