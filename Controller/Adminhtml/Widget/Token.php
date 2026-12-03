@@ -11,6 +11,7 @@
 namespace Lyranetwork\LyraEmbedded\Controller\Adminhtml\Widget;
 
 use Lyranetwork\LyraEmbedded\Helper\Data as DataHelper;
+use Lyranetwork\LyraEmbedded\Model\Api\Form\Api as LyraApi;
 use Lyranetwork\LyraEmbedded\Model\Api\Rest\Api as LyraRest;
 
 use Magento\Backend\App\Action;
@@ -33,20 +34,28 @@ class Token extends Action
     private $dataHelper;
 
     /**
+     * @var \Magento\Store\Model\StoreManagerInterface
+     */
+    private $storeManager;
+
+    /**
      * Token controller constructor.
      *
      * @param Context $context Backend action context
      * @param JsonFactory $resultJsonFactory JSON result factory
      * @param DataHelper $dataHelper Module helper used for configuration and logging
+     * @param \Magento\Store\Model\StoreManagerInterface $storeManager Store manager
      */
     public function __construct(
         Context $context,
         JsonFactory $resultJsonFactory,
-        DataHelper $dataHelper
+        DataHelper $dataHelper,
+        \Magento\Store\Model\StoreManagerInterface $storeManager
     ) {
         parent::__construct($context);
         $this->resultJsonFactory = $resultJsonFactory;
         $this->dataHelper = $dataHelper;
+        $this->storeManager = $storeManager;
     }
 
     /**
@@ -72,10 +81,18 @@ class Token extends Action
         $siteId = $model['shopId'] ?? '';
         $key = $model['privateKey'] ?? '';
         $restUrl = DataHelper::getDefault('REST_URL');
+        $baseCurrencyCode = $this->storeManager->getStore()->getBaseCurrencyCode();
+        $currency = LyraApi::findCurrencyByAlphaCode($baseCurrencyCode);
+        if (! $currency) {
+            $msg = "Cannot create widget form token. Unsupported Magento base currency: {$baseCurrencyCode}.";
+            $this->dataHelper->log($msg);
+
+            return $this->ajaxErrorResponse($msg);
+        }
 
         $params = [
             "amount" => $model['wsData']['amount'],
-            "currency" => $model['wsData']['currency'],
+            "currency" => $currency->getAlpha3(),
             "orderId" => "myOrderId-999999",
             "formAction" => $model['wsData']['formAction'] ?? 'PAYMENT',
             "customer" => [
