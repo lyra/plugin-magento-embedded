@@ -1,0 +1,33 @@
+<?php
+/**
+ * Copyright © Lyra Network.
+ * This file is part of Systempay plugin for Magento 2. See COPYING.md for license details.
+ *
+ * @author    Lyra Network (https://www.lyra.com/)
+ * @copyright Lyra Network
+ * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
+ */
+
+?>
+<div class="systempay-embedded-metadata">
+    <div style="margin-bottom: 5px;">
+        <?= $block->escapeHtml(__('Developed by')) ?> <a href="https://www.lyra.com/" target="_blank" style="text-decoration: underline; color: #333; font-weight: bold;">Lyra Network</a>
+    </div>
+    <div style="margin-bottom: 5px;">
+        <?= $block->escapeHtml(__('Contact')) . ' ' . $block->getSupportEmail() ?>
+    </div>
+    <div style="margin-bottom: 10px;">
+        <?= $block->escapeHtml(__('Module version: %1', $block->getModuleVersion())) ?>
+    </div>
+    <div style="background-color: #f0f4ff; border-left: 4px solid #007bdb; padding: 15px; display: flex; align-items: center; color: #007bdb;">
+        <span style="font-size: 20px; margin-right: 15px;">&#9432;</span>
+        <div>
+            <?= $block->escapeHtml(__('Access to the module configuration documentation:')) ?>
+            <?php foreach ($block->getDocumentationLinks() as $link): ?>
+                <a href="<?= $block->escapeUrl($link['url']) ?>" target="_blank" style="margin-left: 10px; color: #007bdb; text-decoration: underline; font-weight: bold;">
+                    <?= $block->escapeHtml($link['label']) ?>
+                </a>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</div>
