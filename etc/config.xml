@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <payment>
+            <coin_embedded>
+                <model>Lyranetwork\CoinEmbedded\Model\PaymentMethod</model>
+                <active>1</active>
+                <payment_action>authorize</payment_action>
+                <notify_url>coin_embedded/payment/notify</notify_url>
+            </coin_embedded>
+        </payment>
+    </default>
+</config>

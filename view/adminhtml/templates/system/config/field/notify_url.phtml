@@ -1,0 +1,30 @@
+<?php
+/**
+ * Copyright © Lyra Network.
+ * This file is part of Cobro Inmediato plugin for Magento 2. See COPYING.md for license details.
+ *
+ * @author    Lyra Network (https://www.lyra.com/)
+ * @copyright Lyra Network
+ * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
+ */
+
+$notifyUrl = $block->getNotifyUrl();
+$comment = $block->getElement()->getComment();
+?>
+<div>
+    <div style="margin-bottom: 10px;">
+        <p><?= $block->escapeHtml(__('REST API Notification URL')) ?></p>
+        <code style="background: #f4f4f4; padding: 2px 5px; border: 1px solid #ccc; font-family: monospace; font-size: 13px;">
+            <?= $block->escapeHtml($notifyUrl) ?>
+        </code>
+    </div>
+
+    <?php if ($comment): ?>
+        <div style="background-color: #f0f4ff; border-left: 4px solid #007bdb; padding: 15px; display: flex; align-items: center; color: #007bdb;">
+            <span style="font-size: 20px; margin-right: 15px;">&#9432;</span>
+            <div>
+                <?= /* @noEscape */ $comment ?>
+            </div>
+        </div>
+    <?php endif; ?>
+</div>

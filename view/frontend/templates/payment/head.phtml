@@ -1,0 +1,25 @@
+<?php
+/**
+ * Copyright © Lyra Network.
+ * This file is part of Cobro Inmediato plugin for Magento 2. See COPYING.md for license details.
+ *
+ * @author    Lyra Network (https://www.lyra.com/)
+ * @copyright Lyra Network
+ * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
+ */
+
+$staticUrl = $block->escapeUrl($block->getStaticUrl());
+$publicKey = $block->escapeUrl($block->getPublicKey());
+$lang = $block->escapeUrl($block->getLanguage());
+$theme = $block->escapeUrl($block->getTheme());
+$returnUrl = $block->escapeUrl($block->getReturnUrl());
+?>
+
+<script src="<?= $staticUrl ?>js/krypton-client/V4.0/stable/kr-payment-form.min.js"
+        kr-public-key="<?= $publicKey ?>"
+        kr-language="<?= $lang ?>"
+        kr-post-url-success="<?= $returnUrl ?>"
+        kr-post-url-refused="<?= $returnUrl ?>"></script>
+
+<link rel="stylesheet" href="<?= $staticUrl ?>js/krypton-client/V4.0/ext/<?= $theme ?>-reset.css">
+<script src="<?= $staticUrl ?>js/krypton-client/V4.0/ext/<?= $theme ?>.js"></script>
