@@ -56,7 +56,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     /**
      * @var string The current plugin version
      */
-    private static $PLUGIN_VERSION = '1.0.0';
+    private static $PLUGIN_VERSION = '1.0.1';
 
     /**
      * @var string The REST API base URL
