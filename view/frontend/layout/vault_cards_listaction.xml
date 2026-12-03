@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Lyra Network.
+ * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ *
+ * @author    Lyra Network (https://www.lyra.com/)
+ * @copyright Lyra Network
+ * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
+ */
+-->
+
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="customer_account" />
+
+    <body>
+        <referenceContainer name="head.additional">
+            <block class="Lyranetwork\PayzenEmbedded\Block\Payment\Head" name="payzen_embedded_head" template="Lyranetwork_PayzenEmbedded::payment/head.phtml" />
+        </referenceContainer>
+
+        <referenceContainer name="content">
+            <block class="Lyranetwork\PayzenEmbedded\Block\Customer\Wallet" name="payzen_embedded_wallet_renderer" cacheable="false" template="Lyranetwork_PayzenEmbedded::customer/payment-means.phtml" />
+        </referenceContainer>
+    </body>
+</page>
